@@ -155,6 +155,43 @@ test("audit checklist is a pass/fail review with WCAG numbers", () => {
   assert.match(text, /0\s*[–-]\s*2/, "expected a 0–2 scoring rubric");
 });
 
+test("web implementation reference is concrete and degrades gracefully", () => {
+  const text = lower(read("references/implementation-web.md"));
+  for (const term of [
+    "backdrop-filter",
+    "fedisplacementmap",
+    "feimage",
+    "url(#",
+    "prefers-reduced-transparency",
+    "prefers-contrast",
+    "prefers-reduced-motion",
+    "@supports",
+    "tier 1",
+    "tier 2",
+    "performance",
+  ]) {
+    assert.ok(text.includes(term), `missing web implementation term: ${term}`);
+  }
+});
+
+test("Apple implementation reference maps the current APIs and caveats", () => {
+  const text = lower(read("references/implementation-apple.md"));
+  for (const term of [
+    "glasseffect",
+    "glasseffectcontainer",
+    "glasseffectid",
+    "glasseffecttransition",
+    "concentricrectangle",
+    "scrolledgeeffectstyle",
+    "backgroundextensioneffect",
+    "not compiled",
+    "ios 26",
+    "december 2026",
+  ]) {
+    assert.ok(text.includes(term), `missing Apple implementation term: ${term}`);
+  }
+});
+
 test("sources reference is broad enough to support the skill", () => {
   const text = read("references/sources.md");
   const urls = text.match(/https:\/\/[^\s)]+/g) ?? [];
