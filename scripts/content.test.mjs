@@ -46,6 +46,8 @@ test("SKILL.md carries the doctrine vocabulary", () => {
     "dashboard",
     "marketing",
     "critique",
+    "android",
+    "compose",
     "apple-documented",
     "working heuristic",
   ]) {
@@ -215,6 +217,31 @@ test("Apple implementation reference maps the current APIs and caveats", () => {
   ]) {
     assert.ok(text.includes(term), `missing Apple implementation term: ${term}`);
   }
+});
+
+test("Android implementation reference closes the platform gap", () => {
+  const text = lower(read("references/implementation-android.md"));
+  for (const term of [
+    "android",
+    "compose",
+    "modifier.blur",
+    "haze",
+    "rendereffect",
+    "backdrop",
+    "scrim",
+    "rim",
+    "48dp",
+    "talkback",
+    "animator",
+    "reduce effects",
+    "tier a",
+    "tier b",
+    "working heuristic",
+    "no direct",
+  ]) {
+    assert.ok(text.includes(term), `missing Android term: ${term}`);
+  }
+  assert.ok((text.match(/https:\/\//g) ?? []).length >= 4, "expected at least 4 Android sources");
 });
 
 test("sources reference is broad enough to support the skill", () => {

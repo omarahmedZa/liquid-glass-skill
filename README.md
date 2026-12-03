@@ -13,7 +13,7 @@ Liquid →  it flexes, merges, morphs, materializes, and pops from its source
 ## What it is
 
 - A `SKILL.md` an agent can load to audit a design, decide where glass belongs, specify optics and motion, and ship it.
-- Deep references for philosophy, design language, motion, web implementation, Apple-platform implementation, and audit.
+- Deep references for philosophy, design language, motion, web implementation, SwiftUI, Android/Compose, and audit.
 - A dependency-free browser demo that implements the rules, including an SVG displacement lens.
 - A research analysis that separates **Apple-documented** claims from **working heuristics**.
 
@@ -58,7 +58,7 @@ Example prompts:
 - "Add a floating player and a collapsing tab bar in the style of Liquid Glass, with a reduced-motion path."
 - "Make this marketing page feel like Apple's new material without turning the content cards into glass."
 
-The skill will ask for the platform, the content layer, the functional layer, and the accessibility constraints before writing code. That is intentional.
+The skill works through the platform, the content layer, the functional layer, and the accessibility constraints before writing code. That is intentional.
 
 ## Repository map
 
@@ -70,12 +70,14 @@ references/
   motion.md                    The verbs, timings, easing, and reduced-motion behavior
   implementation-web.md        CSS fallback, SVG lens, performance, media queries
   implementation-apple.md      SwiftUI API map, snippets, and version notes
+  implementation-android.md    Compose constraints, tiers, tokens, and accessibility
   audit-checklist.md           The seven-criteria review and WCAG 2.2 AA checks
   sources.md                   Annotated evidence and links
 demo/                          Static browser lab and reference implementation
 docs/research/
   liquid-glass-analysis.md     The research analysis and evidence table
   accessibility-report.md      Measured contrast, reduced settings, performance
+  skill-usability-test.md      A fresh-agent test, the gaps it found, and the fixes
 docs/superpowers/              Design and implementation plan
 ```
 
@@ -114,7 +116,7 @@ Claims in the skill are labelled:
 - **Apple-documented:** directly stated or shown in Apple's HIG, developer documentation, or WWDC sessions. See [`references/sources.md`](references/sources.md).
 - **Working heuristic:** synthesis for applying the material outside Apple's frameworks or for judgment calls Apple does not specify. The glass budget, the 15% viewport heuristic, and the web timing/tint defaults are examples.
 
-The research analysis includes an evidence table with short quotes and links.
+The research analysis includes an evidence table with short quotes and links. The demo's Lighthouse scores are 1.00 accessibility, 1.00 best practices, and 1.00 SEO; the measured contrast table is in [`docs/research/accessibility-report.md`](docs/research/accessibility-report.md).
 
 ## Limitations
 

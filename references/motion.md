@@ -81,6 +81,7 @@ Reduced motion is not "no feedback." It is "no vestibular load."
 - **Blocking animations.** A 600 ms transition the user must wait through.
 - **Animating the lens.** A moving displacement map that makes the backdrop swim.
 - **Motion-only meaning.** A state change that is invisible with reduced motion.
+- **Infinite ambient motion.** A drifting background is content, not the material, but it still changes contrast and violates reduced-motion expectations. Freeze it by default or gate it behind a reduced-effects setting; never let it make text contrast non-stationary.
 
 ## Sources
 

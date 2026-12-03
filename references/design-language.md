@@ -41,6 +41,8 @@ When an element must sit on top of glass, use:
 
 This applies to menus on toolbars, badges on tab bars, controls inside a glass sheet, and nested cards. If you are about to nest a glass surface, stop and flatten it. *(Apple-documented)*
 
+A transient menu may overlap the navigation layer, but it must not create a second glass pane over it. If overlap is unavoidable, use a solid or elevated menu, or dim the navigation layer; do not stack two sampled materials.
+
 ## Tint
 
 Tint is emphasis, not palette. Apple's tinting behaves like colored glass: a chosen color generates a range of tones mapped to the brightness of the content behind it, so the hue shifts without deviating too far from the intended color. *(Apple-documented)*
@@ -53,6 +55,7 @@ Rules:
 - Do not use a solid fill where a tinted glass would work; it breaks the material's transparency.
 - If the app needs more color, put it in the content layer, not in the navigation layer.
 - Symbols on glass can carry color when the color communicates meaning. Labels should stay monochrome by default.
+- In a form or settings view, content actions are not glass by default. Primary emphasis comes from layout and weight; if a tint is used on the shell, keep it to one action.
 
 ## Geometry
 
@@ -72,6 +75,12 @@ Practical checks:
 - Avoid pinched or flared corners. If a corner feels tense, the shape probably needs to be concentric.
 - On touch-first layouts, use capsules with enough margin near the screen edge.
 - On dense desktop layouts, rounded rectangles preserve horizontal space; reserve capsules for standout actions.
+
+## Thickness
+
+Larger glass elements should read thicker, not just bigger. *(Apple-documented)* In practice, increase shadow spread/offset and lens strength modestly while keeping the specular rim thin.
+
+Working heuristic: when an element is more than roughly twice the size of a small control in both dimensions, scale its shadow blur/offset by about 1.2–1.5× and its lens displacement by about 1.2–1.4×. Keep the rim at one or two pixels; scaling it turns the edge into a gray band. If the platform has no lens (for example, Compose without a backdrop path), convey thickness with shadow and rim only. Do not fake refraction with a painted gradient.
 
 ## Grouping
 
@@ -145,7 +154,7 @@ Rules:
 
 ## Portable application
 
-**Dashboard.** Glass on global navigation, the filter bar, and a command palette. Never on data cards, tables, or charts. Data legibility wins over material. If the dashboard is mostly numbers on a flat background, skip the glass entirely.
+**Dashboard.** Glass on global navigation, the filter bar, and a command palette. Never on data cards, tables, or charts. Data legibility wins over material. If the dashboard is mostly numbers on a flat background, skip the glass entirely. If the named surfaces do not exist (for example, a settings form with only a bottom bar), use the navigation layer only; do not invent a filter bar or command palette to satisfy the example.
 
 **Marketing page.** Glass on a floating nav or a single CTA over photography or video. Never on content sections, pricing tables, or long copy. Always ship the blur + rim fallback, and make sure the CTA still reads on a slow connection and a low-end phone.
 

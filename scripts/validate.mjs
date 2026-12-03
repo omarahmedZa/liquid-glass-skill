@@ -19,6 +19,7 @@ const REQUIRED_FILES = [
   "references/motion.md",
   "references/implementation-web.md",
   "references/implementation-apple.md",
+  "references/implementation-android.md",
   "references/audit-checklist.md",
   "references/sources.md",
   "demo/index.html",
@@ -28,6 +29,7 @@ const REQUIRED_FILES = [
   "demo/README.md",
   "docs/research/liquid-glass-analysis.md",
   "docs/research/accessibility-report.md",
+  "docs/research/skill-usability-test.md",
 ];
 
 function check(name, fn) {
@@ -97,6 +99,7 @@ check("relative Markdown links resolve", () => {
     ...REQUIRED_FILES.filter((file) => file.startsWith("references/")),
     "docs/research/liquid-glass-analysis.md",
     "docs/research/accessibility-report.md",
+    "docs/research/skill-usability-test.md",
   ].filter((file) => existsSync(resolve(root, file)));
 
   const broken = [];

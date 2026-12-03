@@ -82,7 +82,7 @@ Motion is material behavior, not generic animation.
 
 Do not write code before Steps 0–4 are answered.
 
-**Step 0 — Read the room.** Platform, audience, brand, existing design system, content type, performance constraints, accessibility requirements. State what must not change.
+**Step 0 — Read the room.** Platform, audience, brand, existing design system, content type, performance constraints, accessibility requirements. State what must not change. If an existing spec, brand system, or prior decision explicitly rejects Liquid Glass, stop and confirm before changing it; the skill is not permission to reverse a product decision.
 
 **Step 1 — Map the layers.** List content, navigation, transient controls, and decoration. Mark glass candidates. If there is no distinct floating functional layer, stop and say so.
 
@@ -110,6 +110,7 @@ These are **working heuristics**, not Apple rules. They prevent the most common 
 6. Glass should cover a minority of the viewport. If it covers more than roughly 15%, the hierarchy is probably inverted.
 7. If removing the glass does not hurt hierarchy, remove it.
 8. If the backdrop is flat, do not use glass; there is nothing to lens.
+9. Count cost, not just area. A full-width bar can be under 15% of the viewport and still be the largest blur surface; cap the large surfaces and the number of visible layers.
 
 ## Portable application
 
@@ -147,6 +148,17 @@ Full recipe: [implementation-web.md](references/implementation-web.md).
 
 Full map: [implementation-apple.md](references/implementation-apple.md).
 
+## Android quick rules
+
+- **No system material.** Android/Compose has no Liquid Glass; `Modifier.blur` blurs the element's own content, not the backdrop. Do not fake a lens gradient.
+- **Tier A first.** Scrim + tint + rim + border + shadow on all API levels. Call it frosted chrome, not full Liquid Glass.
+- **Tier B only with a backdrop path.** Haze-style sampling or an API 31+ `RenderEffect` capture; one blurred surface maximum.
+- **One functional layer.** The app-shell nav bar is the usual candidate. Content cards, forms, and fields stay solid or near-solid.
+- **Accessibility is in-app.** There is no direct `prefers-reduced-transparency` / `prefers-contrast` equivalent; ship Reduce effects and High contrast toggles. Use `selectable(role = Role.Tab)`, 48dp targets, 12sp labels, and TalkBack labels.
+- **No direct parity.** Android can honestly claim a coherent functional layer and measured contrast; it cannot claim Apple's real-time lensing or device-motion highlights.
+
+Full map: [implementation-android.md](references/implementation-android.md).
+
 ## Verification
 
 Before calling the work done:
@@ -168,5 +180,6 @@ Before calling the work done:
 - [motion.md](references/motion.md) — flex, merge, morph, materialize, pop, recede, timing, and reduced motion.
 - [implementation-web.md](references/implementation-web.md) — CSS fallback, SVG lens, performance, and accessibility media queries.
 - [implementation-apple.md](references/implementation-apple.md) — SwiftUI API map, snippets, and version notes.
+- [implementation-android.md](references/implementation-android.md) — Compose constraints, tiers, tokens, motion, and accessibility.
 - [audit-checklist.md](references/audit-checklist.md) — the seven-criteria review and WCAG 2.2 AA checks.
 - [sources.md](references/sources.md) — annotated evidence, links, and access dates.

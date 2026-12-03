@@ -5,7 +5,7 @@
   --panel-2: #171b25;
   --text: #f6f8fc;
   --text-dim: rgba(240, 244, 252, 0.62);
-  --text-faint: rgba(240, 244, 252, 0.38);
+  --text-faint: rgba(240, 244, 252, 0.58);
   --accent: #ff8a66;
   --accent-strong: #ff6b4a;
   --line: rgba(255, 255, 255, 0.1);
@@ -1332,7 +1332,7 @@ button:focus-visible,
 
 .panel-note {
   margin: 10px 0 0;
-  color: rgba(240, 244, 252, 0.5);
+  color: rgba(240, 244, 252, 0.58);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1341,7 +1341,7 @@ button:focus-visible,
   margin: 18px 0 0;
   padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
-  color: rgba(240, 244, 252, 0.34);
+  color: rgba(240, 244, 252, 0.58);
   font-size: 10px;
   line-height: 1.5;
 }

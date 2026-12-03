@@ -38,6 +38,15 @@ All links accessed **2026-12-03**. Apple's documentation is the authority for Ap
 - [W3C — Filter Effects](https://drafts.fxtf.org/filter-effects-1/) — `feImage`, `feDisplacementMap`, filter regions.
 - [Can I Use — `backdrop-filter`](https://caniuse.com/css-backdrop-filter) — current support.
 
+## Android / Compose references
+
+- [Android Developers — `Modifier.blur`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).blur(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.BlurredEdgeTreatment)) — blurs the element, not the backdrop.
+- [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect) — API 31+ capture/effect path.
+- [Android Developers — Accessibility](https://developer.android.com/guide/topics/ui/accessibility) — semantics, TalkBack, touch targets.
+- [Android Developers — Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3) — the standard component layer.
+- [Haze — backdrop blur for Compose](https://github.com/chrisbanes/haze) — a backdrop-sampling library for Tier B.
+- [Compose — `selectable`](https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary) — tab semantics that announce selection.
+
 ## Independent implementations and prior art
 
 These are studied for technique. The demo's code is original; do not copy their code wholesale.

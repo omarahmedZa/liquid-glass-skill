@@ -50,7 +50,7 @@ The panel is deliberately **not glass**. It sits outside the fake app so the lab
 
 ## Measured contrast
 
-`window.__demo.contrastReport()` returns the per-element ratios. The lowest visible ratio in the tested states is **5.39:1** (the half sheet on a light backdrop), above the 4.5:1 body-text threshold. The full sheet, compact mini-player, menu, and all base states also pass. See [`../docs/research/accessibility-report.md`](../docs/research/accessibility-report.md) for the table, method, and limitations.
+`window.__demo.contrastReport()` returns the per-element ratios. The lowest visible ratio in the tested states is **5.39:1** (the half sheet on a light backdrop), above the 4.5:1 body-text threshold. The full sheet, compact mini-player, menu, and all base states also pass. Lighthouse on the same build reports **1.00 accessibility**, **1.00 best practices**, and **1.00 SEO**. See [`../docs/research/accessibility-report.md`](../docs/research/accessibility-report.md) for the table, method, and limitations.
 
 ## How it is built
 

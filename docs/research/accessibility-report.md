@@ -7,6 +7,11 @@
 
 This is a demo-level check, not a formal conformance audit. The contrast values are computed against an **approximate** composite of the sampled aurora and the glass tint. Real browsers blur and composite the backdrop in ways a 6×6 sample cannot reproduce exactly. The method is conservative enough to catch the failures we found, but it is not a substitute for pixel-level measurement on a device.
 
+Two checks are reported:
+
+- The in-page `contrastReport()` covers the glass surfaces and the content text that scrolls beneath them.
+- Lighthouse covers the whole page, including the solid control panel and its labels.
+
 ## Method
 
 `window.__demo.contrastReport()`:
@@ -54,6 +59,20 @@ The light-backdrop sheet is the hardest case: the sheet is a large, stable dark 
 | Menu, dark backdrop | 6.76:1 | Save button | 4.5 | Pass |
 
 The menu itself measured 14.41:1 or higher in the light and mixed cases; the Save button remains the lowest visible text because it is a solid accent surface.
+
+### Lighthouse
+
+Lighthouse on the same Chromium build reports:
+
+| Category | Score |
+| --- | --- |
+| Accessibility | **1.00** |
+| Best Practices | **1.00** |
+| SEO | **1.00** |
+
+The first Lighthouse pass found four low-contrast control-panel labels (`MATERIAL`, `BACKDROP`, `BEHAVIOR`, `GLASS BUDGET`) at 3.37:1 and the panel footer at 2.94:1. Their colors were raised to `rgba(240, 244, 252, 0.58)`, which measures ~6.2:1 against the panel background. A meta description was also added. The second pass has no failures.
+
+This is still an automated desktop audit. It does not replace manual screen-reader testing, keyboard-only testing on a real device, or a mobile performance profile.
 
 ## Reduced settings
 
@@ -105,7 +124,7 @@ This is a desktop result on a fast machine. It is not a mobile performance guara
 
 - **Approximate contrast.** The report samples the aurora, not the actual blurred composite. Busy content scrolling under the glass can change the result between samples.
 - **Modal scrim exclusion.** Text behind the scrim is intentionally dimmed; the report does not claim it meets normal-text contrast. It is not part of the active task.
-- **No automated axe/Lighthouse pass.** The demo was checked with the browser tools and the in-page report. A production release should add an automated accessibility audit and manual screen-reader testing.
+- **Lighthouse is automated and desktop-only.** It cannot prove screen-reader behavior, focus order under a real keyboard, or mobile touch target comfort. A production release should add manual screen-reader and device testing.
 - **No real-device testing.** Safari/iOS and low-end Android were not available in this environment.
 - **`prefers-reduced-transparency` support is limited.** The demo also provides an in-page control, which is the reliable path.
 - **System preference emulation.** The environment's OS preferences were not changed; the demo toggles were used to exercise the same CSS paths.
