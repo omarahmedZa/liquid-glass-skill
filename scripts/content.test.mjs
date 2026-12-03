@@ -155,6 +155,31 @@ test("audit checklist is a pass/fail review with WCAG numbers", () => {
   assert.match(text, /0\s*[–-]\s*2/, "expected a 0–2 scoring rubric");
 });
 
+test("research analysis carries version, evidence, and sources", () => {
+  const text = read("docs/research/liquid-glass-analysis.md");
+  for (const term of [
+    "December 2026",
+    "WWDC25",
+    "2027",
+    "Apple-documented",
+    "working heuristic",
+    "not affiliated with Apple",
+    "## Philosophy",
+    "## Design anatomy",
+    "## Motion grammar",
+    "## Limits",
+    "## Sources",
+  ]) {
+    assert.ok(text.includes(term), `missing research term: ${term}`);
+  }
+  assert.ok((text.match(/https:\/\//g) ?? []).length >= 10, "expected at least 10 sources");
+  const tableRows = text
+    .split("\n")
+    .filter((line) => line.startsWith("|") && /(Apple-documented|working heuristic)/.test(line));
+  assert.ok(tableRows.length >= 8, `expected at least 8 evidence rows, found ${tableRows.length}`);
+  assert.match(text, /\|\s*Claim\s*\|\s*Status\s*\|\s*Source\s*\|\s*Note\s*\|/i);
+});
+
 test("web implementation reference is concrete and degrades gracefully", () => {
   const text = lower(read("references/implementation-web.md"));
   for (const term of [
