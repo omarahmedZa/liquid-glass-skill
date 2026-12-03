@@ -25,7 +25,9 @@ const REQUIRED_FILES = [
   "demo/styles.css",
   "demo/app.js",
   "demo/lens.js",
+  "demo/README.md",
   "docs/research/liquid-glass-analysis.md",
+  "docs/research/accessibility-report.md",
 ];
 
 function check(name, fn) {
@@ -91,8 +93,10 @@ check("relative Markdown links resolve", () => {
   const files = [
     "README.md",
     "SKILL.md",
+    "demo/README.md",
     ...REQUIRED_FILES.filter((file) => file.startsWith("references/")),
     "docs/research/liquid-glass-analysis.md",
+    "docs/research/accessibility-report.md",
   ].filter((file) => existsSync(resolve(root, file)));
 
   const broken = [];
