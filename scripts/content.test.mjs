@@ -109,3 +109,66 @@ test("design-language reference covers placement, variants, and portability", ()
   }
   assert.match(read("references/design-language.md"), /\|\s*Principle\s*\|\s*Web\s*\|\s*SwiftUI\s*\|\s*Design tool\s*\|/i);
 });
+
+test("motion reference defines the material grammar and timing", () => {
+  const text = lower(read("references/motion.md"));
+  for (const term of [
+    "flex",
+    "gel",
+    "merge",
+    "morph",
+    "materialize",
+    "pop",
+    "recede",
+    "interruptible",
+    "reduced motion",
+    "cubic-bezier",
+  ]) {
+    assert.ok(text.includes(term), `missing motion term: ${term}`);
+  }
+  const ranges = text.match(/\d{3}\s*[–-]\s*\d{3}\s*ms/g) ?? [];
+  assert.ok(ranges.length >= 3, `expected at least 3 duration ranges, found ${ranges.length}`);
+});
+
+test("audit checklist is a pass/fail review with WCAG numbers", () => {
+  const text = lower(read("references/audit-checklist.md"));
+  for (const term of [
+    "4.5:1",
+    "3:1",
+    "24",
+    "focus",
+    "glass budget",
+    "reduce transparency",
+    "reduce motion",
+    "fallback",
+    "performance",
+    "layer clarity",
+    "optical behavior",
+    "restraint",
+    "legibility",
+    "motion behavior",
+    "geometry",
+    "accessibility",
+  ]) {
+    assert.ok(text.includes(term), `missing audit term: ${term}`);
+  }
+  assert.match(text, /0\s*[–-]\s*2/, "expected a 0–2 scoring rubric");
+});
+
+test("sources reference is broad enough to support the skill", () => {
+  const text = read("references/sources.md");
+  const urls = text.match(/https:\/\/[^\s)]+/g) ?? [];
+  assert.ok(urls.length >= 12, `expected at least 12 sources, found ${urls.length}`);
+  for (const needle of [
+    "human-interface-guidelines",
+    "technologyoverviews/liquid-glass",
+    "wwdc2025/219",
+    "wwdc2025/356",
+    "wwdc2025/323",
+    "applying-liquid-glass-to-custom-views",
+    "developer.mozilla.org",
+    "2026-12-03",
+  ]) {
+    assert.ok(text.includes(needle), `missing source marker: ${needle}`);
+  }
+});
