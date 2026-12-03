@@ -63,3 +63,49 @@ test("SKILL.md reference links resolve under references/", () => {
     assert.ok(existsSync(resolve(root, link)), `missing reference file: ${link}`);
   }
 });
+
+test("philosophy reference explains the material and its evidence", () => {
+  const text = lower(read("references/philosophy.md"));
+  for (const term of [
+    "aqua",
+    "ios 7",
+    "iphone x",
+    "dynamic island",
+    "visionos",
+    "meta-material",
+    "lensing",
+    "optical integrity",
+    "content-first",
+    "apple-documented",
+    "working heuristic",
+  ]) {
+    assert.ok(text.includes(term), `missing philosophy term: ${term}`);
+  }
+  assert.ok((text.match(/https:\/\//g) ?? []).length >= 3, "expected at least 3 sources");
+});
+
+test("design-language reference covers placement, variants, and portability", () => {
+  const text = lower(read("references/design-language.md"));
+  for (const term of [
+    "functional layer",
+    "regular",
+    "clear",
+    "dimming layer",
+    "never glass on glass",
+    "concentric",
+    "fixed",
+    "capsule",
+    "scroll edge",
+    "soft",
+    "hard",
+    "tint",
+    "primary action",
+    "dashboard",
+    "marketing",
+    "static",
+    "critique",
+  ]) {
+    assert.ok(text.includes(term), `missing design-language term: ${term}`);
+  }
+  assert.match(read("references/design-language.md"), /\|\s*Principle\s*\|\s*Web\s*\|\s*SwiftUI\s*\|\s*Design tool\s*\|/i);
+});
