@@ -25,7 +25,7 @@ All links accessed **2026-12-03**. Apple's documentation is the authority for Ap
 - [WWDC25 284 — Build a UIKit app with the new design](https://developer.apple.com/videos/play/wwdc2025/284/) — tab bars, split views, presentations, custom glass.
 - [WWDC25 220 — Say hello to the new look of app icons](https://developer.apple.com/videos/play/wwdc2025/220/) — layered icon design.
 - [WWDC26 250 — Principles of great design](https://developer.apple.com/videos/play/wwdc2026/250/) — purpose, agency, responsibility, familiarity, flexibility, simplicity, craft, delight.
-- [WWDC26 269 — What's new in SwiftUI](https://developer.apple.com/videos/play/wwdc2026/269/) — 2027-release refinements, user tint slider, resizable iPhone, toolbar overflow.
+- [WWDC26 269 — What's new in SwiftUI](https://developer.apple.com/videos/play/wwdc2026/269/) — 2027 OS release refinements, user tint slider, resizable iPhone, toolbar overflow.
 
 ## Web platform references
 

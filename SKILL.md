@@ -144,7 +144,7 @@ Full recipe: [implementation-web.md](references/implementation-web.md).
 - **Morph and materialize:** `.glassEffectID(_:in:)` and `.glassEffectTransition(.matchedGeometry/.materialize)`.
 - **Concentric geometry:** `ConcentricRectangle`, `.containerConcentric`, capsules for touch-first layouts.
 - **Edge-to-edge:** `.backgroundExtensionEffect()`, `.scrollEdgeEffectStyle(_:for:)`, and safe areas.
-- **Current as of December 2026.** The APIs are iOS 26+/macOS Tahoe 26+; the 2027 releases refine the appearance and add a user tint slider. Verify against the current SDK before shipping.
+- **Current as of December 2026.** The APIs are iOS 26+/macOS Tahoe 26+; the 2027 OS releases (iOS 27-era) refine the appearance and add a user tint slider. Verify against the current SDK before shipping.
 
 Full map: [implementation-apple.md](references/implementation-apple.md).
 

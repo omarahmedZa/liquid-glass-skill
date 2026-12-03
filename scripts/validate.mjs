@@ -30,6 +30,7 @@ const REQUIRED_FILES = [
   "docs/research/liquid-glass-analysis.md",
   "docs/research/accessibility-report.md",
   "docs/research/skill-usability-test.md",
+  "docs/research/lighthouse.json",
 ];
 
 function check(name, fn) {

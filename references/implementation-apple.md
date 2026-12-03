@@ -4,7 +4,7 @@
 
 ## Version note
 
-Liquid Glass shipped with iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26, and tvOS 26. The 2027 releases refine the appearance and add controls such as a user tint slider, inactive-window dimming, resizable iPhone windows, and toolbar overflow behavior. This reference is current as of **December 2026**. Check the current SwiftUI/UIKit/AppKit documentation before shipping; API names and availability can change.
+Liquid Glass shipped with iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26, and tvOS 26. The 2027 OS releases (iOS 27-era) refine the appearance and add controls such as a user tint slider, inactive-window dimming, resizable iPhone windows, and toolbar overflow behavior. This reference is current as of **December 2026**. Check the current SwiftUI/UIKit/AppKit documentation before shipping; API names and availability can change.
 
 ## Standard components first
 

@@ -466,11 +466,11 @@ git commit -m "feat: add SVG displacement lens engine"
 
 `demo/index.html`:
 - `main.lab` with `section.device-wrap > div.device > canvas#aurora + div.app`.
-- Inside `.app`: `div#scrollEdge`, `header#toolbar.glass[data-lens][data-adapt="flip"]`, `div#appScroll`, `section#hero`, `section#cards`, `nav#tabbar.glass[data-lens][data-adapt="flip"]`, `div#playPill.glass[data-lens][data-adapt="flip"]`, `div#cluster.glass[data-lens][data-adapt="flip"]`, `div#sheetScrim`, `section#sheet.glass[data-lens][data-adapt="stable"]`, `div#menu.glass[data-lens][data-adapt="flip"]`.
+- Inside `.app`: `div#scrollEdge`, `header#toolbar.glass[data-lens][data-adapt="flip"]`, `div#appScroll`, `section#hero`, `section#cards`, `nav#tabbar.glass[data-lens][data-adapt="flip"]`, `div#playPill.glass[data-lens][data-adapt="flip"]`, `div#cluster.glass[data-lens][data-adapt="flip"]`, `div#sheetScrim`, `section#sheet.glass[data-adapt="stable"]` (Tier 1, no lens), `div#menu.glass[data-adapt="flip"]` (Tier 1, no lens).
 - `aside#panel` with controls: material (regular/clear/off), refraction on/off, backdrop (light/dark/mixed), reduce transparency, increase contrast, reduce motion, annotate.
 - `button#panelToggle` for mobile.
 - Inline SVG icons only; no external assets.
-- Content: a fake ambient-photo app called "Lumen" with a hero, a few moment cards, tab labels Library/Albums/Search/Profile, a play pill, a share sheet, a more menu. Original copy; no Apple trademarks beyond descriptive text.
+- Content: a fake ambient-photo app called "Lumen" with a hero, a few moment cards, tab labels Library/Albums/Profile/Search (search at the trailing end), a play pill, a share sheet, a more menu. Original copy; no Apple trademarks beyond descriptive text.
 
 `demo/styles.css`:
 - Design tokens: ink, muted ink, accent, radii, spacing, glass blur/saturation/tint, shadows.
@@ -549,7 +549,7 @@ git commit -m "feat: add responsive liquid glass demo shell"
 - Increase contrast: add `.high-contrast`; solid ink, 2px border, stronger focus.
 - Reduce motion: add `.reduce-motion`; transitions ≤ 0.01ms, no press scale, no elastic.
 - Annotate: toggle labels pointing at lensing, rim light, grouping, adaptation, motion.
-- On boot, attach lenses to `[data-lens]` if supported and refraction is on; set `--lens` only when supported.
+- On boot, attach lenses to the four primary targets (toolbar, tab bar, player, cluster) if supported and refraction is on; set `--lens` only when supported. The sheet and menu stay Tier 1.
 
 - [ ] **Step 5: Verify interactions in the browser**
 

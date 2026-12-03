@@ -77,6 +77,7 @@ demo/                          Static browser lab and reference implementation
 docs/research/
   liquid-glass-analysis.md     The research analysis and evidence table
   accessibility-report.md      Measured contrast, reduced settings, performance
+  lighthouse.json              Machine-readable Lighthouse report
   skill-usability-test.md      A fresh-agent test, the gaps it found, and the fixes
 docs/superpowers/              Design and implementation plan
 ```
@@ -93,7 +94,7 @@ No build step and no dependencies. The demo uses ES modules, so it needs a stati
 What to try:
 
 1. Scroll the content. The tab bar minimizes, the player becomes inline, and the scroll edge effect keeps the toolbar legible.
-2. Press Share. The sheet comes from the source button, focuses its close control, and traps focus.
+2. Press Share. The sheet anchors its horizontal origin to the Share button, rises from the bottom edge, focuses its close control, and traps focus.
 3. Press More. The menu pops from its button with the source as the transform origin.
 4. Press the sparkle. The action cluster expands into the same glass surface; no second pane is added.
 5. Toggle **Refraction lens** off. The SVG lens is removed; the CSS blur + rim fallback remains.
@@ -116,7 +117,7 @@ Claims in the skill are labelled:
 - **Apple-documented:** directly stated or shown in Apple's HIG, developer documentation, or WWDC sessions. See [`references/sources.md`](references/sources.md).
 - **Working heuristic:** synthesis for applying the material outside Apple's frameworks or for judgment calls Apple does not specify. The glass budget, the 15% viewport heuristic, and the web timing/tint defaults are examples.
 
-The research analysis includes an evidence table with short quotes and links. The demo's Lighthouse scores are 1.00 accessibility, 1.00 best practices, and 1.00 SEO; the measured contrast table is in [`docs/research/accessibility-report.md`](docs/research/accessibility-report.md).
+The research analysis includes an evidence table with short quotes and links. The demo's Lighthouse scores are 1.00 accessibility, 1.00 best practices, and 1.00 SEO; Lighthouse cannot see text over the canvas/backdrop-filter, so the glass/text ratios are measured by the in-page report. The measured contrast table is in [`docs/research/accessibility-report.md`](docs/research/accessibility-report.md).
 
 ## Limitations
 

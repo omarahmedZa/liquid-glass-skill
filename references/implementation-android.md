@@ -33,7 +33,7 @@ Starting values, to be tuned against the busiest content and measured. All numbe
 | Blur (Tier B only) | 20dp, fixed | 20dp, fixed |
 | Vibrancy overlay | `primary` @ 0.04–0.06 | `primary` @ 0.06–0.08 |
 
-Android has no saturation boost equivalent to the web `saturate()` filter. The low-alpha primary overlay is a substitute, not the same optics. Say that in the design doc.
+Android has no system backdrop material or one-line saturation boost equivalent to the web `saturate()` filter. A `ColorMatrix` saturation pass is possible, but it is not the same backdrop pipeline. The low-alpha primary overlay is a substitute, not the same optics. Say that in the design doc.
 
 If the fill must exceed roughly **0.70 alpha** to make the text legible, stop calling it glass. Use a standard surface or a much stronger scrim. *(Working heuristic)*
 

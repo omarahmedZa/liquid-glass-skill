@@ -66,7 +66,7 @@ Reduced motion is not "no feedback." It is "no vestibular load."
 
 ## Platform mapping
 
-**Web.** Use CSS transitions or the Web Animations API. Animate `transform` and `opacity` only. Never animate `backdrop-filter`, `filter`, `width`, `height`, or `box-shadow` on a glass surface; animate a wrapper or a pseudo-element instead. Use `prefers-reduced-motion` and an in-page toggle.
+**Web.** Use CSS transitions or the Web Animations API. Animate `transform` and `opacity` only. Never animate `backdrop-filter`, `filter`, `width`, `height`, or `box-shadow` on a glass surface that carries a lens; animate a wrapper or a pseudo-element instead, or detach the lens during the size transition and rebuild it after the surface settles. Tier 1 glass without a lens may resize if the result is measured. Use `prefers-reduced-motion` and an in-page toggle.
 
 **SwiftUI.** Use springs, `withAnimation`, `.glassEffectTransition(.matchedGeometry/.materialize)`, and `GlassEffectContainer` for merge/morph. Let the system handle the material's interactive response where possible. Test with Reduce Motion.
 

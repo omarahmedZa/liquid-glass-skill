@@ -1,7 +1,7 @@
 # Skill Usability Test
 
 **Date:** 2026-12-03.
-**Method:** a fresh general-purpose agent was asked to "apply Liquid Glass to this settings dashboard," given only the repo path and the instruction to read `SKILL.md` and its references. It was told not to write code.
+**Method:** a fresh general-purpose agent was asked to "apply Liquid Glass to this settings dashboard." It had the skill repo path, read access to the current workspace, and the instruction to read `SKILL.md` and its references; it was told not to write code. The target workspace was the real app described below, not an invented example.
 **Target:** a real Android/Compose settings screen with a bottom navigation bar, a scrolling form, and an existing translucent "glass" theme. The project had previously chosen Material Design 3 and listed a full Liquid Glass implementation as a non-goal.
 
 The point of the test was not whether the agent could produce attractive prose. It was whether the skill gave an agent enough judgment to handle a platform the skill did not originally cover. It did not, at first. That is the most useful result in this repo.

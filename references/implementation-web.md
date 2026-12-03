@@ -39,7 +39,7 @@ Starting ranges, tuned against the actual backdrop:
 | Brightness | 1.02–1.08 | 0.78–0.88 | Light glass lifts; dark glass dims without muddying. |
 | Rim | 1 px inset, 0.45–0.65 alpha | 1 px inset, 0.35–0.55 alpha | The rim is the material's silhouette. |
 | Shadow | 0 10–16 px 24–40 px, 0.18–0.28 | same | Increase over text, decrease over flat light. |
-| Radius | 18–28 px for cards/sheets | same | Use a capsule for touch-first controls. |
+| Radius | 18–28 px for floating surfaces | same | Use a capsule for touch-first controls. |
 
 The CSS uses `var(--glass-lens,)` with an empty fallback. If no lens is attached, the declaration is just blur + saturate. If the browser does not support the lens, it ignores the empty value cleanly.
 
@@ -147,7 +147,7 @@ Do not attach the lens in Safari or Firefox. The Tier 1 glass stays. If you need
 - **Limit simultaneous lenses.** The demo caps at 4. Production should measure; every lens is a backdrop sample plus a displacement pass.
 - **Pause offscreen and hidden.** Use `IntersectionObserver` and `document.visibilityState`.
 - **Never animate `backdrop-filter`.** Animate transform and opacity of content and overlays. A moving blur or displacement is a compositor hazard.
-- **Animate wrappers, not glass.** If a glass element must resize, animate a wrapper's transform and rebuild the map after it settles.
+- **Animate wrappers, not lensed glass.** If a lensed surface must resize, detach the lens for the transition, animate the surface or a wrapper, then rebuild the lens after it settles. Never stretch a stale map. Tier 1 glass without a lens may resize if the result is measured.
 - **Avoid backdrop roots.** `opacity < 1`, `filter`, `mask`, `clip-path`, `mix-blend-mode`, and `will-change` on an ancestor create a backdrop root and can cut the glass off from the content behind it. Keep the glass close to the sampled content.
 - **Do not put a lens on a large scrolling surface.** The cost scales with area, and the effect is least visible there.
 - **Profile on a low-end phone.** Desktop Chromium is not the target.

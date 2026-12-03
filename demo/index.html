@@ -114,7 +114,7 @@
             </div>
 
             <div id="sheetScrim" aria-hidden="true"></div>
-            <section id="sheet" class="glass" data-lens data-adapt="stable" data-tone="dark" aria-hidden="true" aria-labelledby="sheetTitle">
+            <section id="sheet" class="glass" data-adapt="stable" data-tone="dark" aria-hidden="true" aria-labelledby="sheetTitle">
               <div class="grabber" aria-hidden="true"></div>
               <div class="sheet-head">
                 <div>
@@ -139,13 +139,13 @@
               <p class="sheet-note">The link expires after 7 days. The full-resolution frame stays in your library.</p>
             </section>
 
-            <div id="menu" class="glass" data-lens data-adapt="flip" data-tone="dark" role="menu" aria-hidden="true">
-              <button class="menu-item" type="button" role="menuitem"><span class="menu-glyph">★</span> Add to favorites</button>
-              <button class="menu-item" type="button" role="menuitem"><span class="menu-glyph">◐</span> Edit cover</button>
-              <button class="menu-item" type="button" role="menuitem"><span class="menu-glyph">↓</span> Download frame</button>
+            <div id="menu" class="glass" data-adapt="flip" data-tone="dark" role="group" aria-label="More actions" aria-hidden="true">
+              <button class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">★</span> Add to favorites</button>
+              <button class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">◐</span> Edit cover</button>
+              <button class="menu-item" type="button"><span class="menu-glyph" aria-hidden="true">↓</span> Download frame</button>
             </div>
 
-            <nav id="tabbar" class="glass" data-lens data-adapt="flip" data-tone="dark" aria-label="Primary" role="tablist">
+            <nav id="tabbar" class="glass" data-lens data-adapt="flip" data-tone="dark" aria-label="Primary">
               <div class="tabbar-player" aria-hidden="true">
                 <div class="mini-art"></div>
                 <div class="mini-copy"><span>Northern Lights</span><small>4:32</small></div>
@@ -154,33 +154,33 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                 </button>
               </div>
-              <button class="tab" type="button" role="tab" aria-selected="true">
+              <button class="tab" type="button" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>
                 <span>Library</span>
               </button>
-              <button class="tab" type="button" role="tab" aria-selected="false">
+              <button class="tab" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2" /><path d="M8 6V4h8v2M9 12h6M9 16h4" /></svg>
                 <span>Albums</span>
               </button>
-              <button class="tab" type="button" role="tab" aria-selected="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>
-                <span>Search</span>
-              </button>
-              <button class="tab" type="button" role="tab" aria-selected="false">
+              <button class="tab" type="button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 20c1.2-4 3.8-6 7-6s5.8 2 7 6" /></svg>
                 <span>Profile</span>
+              </button>
+              <button class="tab" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></svg>
+                <span>Search</span>
               </button>
             </nav>
           </div>
         </div>
       </section>
 
-      <aside id="panel" aria-label="Liquid Glass controls">
+      <aside id="panel" aria-label="Liquid Glass controls" tabindex="-1">
         <p class="panel-kicker">Liquid Glass Lab</p>
         <h2>Material, not decoration.</h2>
         <p class="panel-copy">
           The glass is the functional layer: a toolbar, a player, an action cluster, a sheet.
-          The aurora is content. Watch the tone adapt, the rim catch light, and the sheet come from its source.
+          The aurora is content. Watch the tone adapt, the rim catch light, and the sheet anchor to its source.
         </p>
 
         <div class="control-group">

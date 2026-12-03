@@ -37,7 +37,7 @@ The panel is deliberately **not glass**. It sits outside the fake app so the lab
 - **Scroll edge.** Scroll the content. A soft blur/fade appears under the toolbar, then disappears at the top.
 - **Tab minimize + inline player.** Scroll down. The tab bar shrinks and the player becomes an inline mini-player inside the same glass surface. Scroll up and it expands. No second glass pane is stacked on the tab bar.
 - **Merge / morph.** Press the sparkle. The action cluster expands from one circular surface into a pill; the actions crossfade and the sparkle rotates. Press again and it re-absorbs.
-- **Pop from source.** Press More. The menu's transform origin is the More button. Press Share; the sheet expands from the source's horizontal position and focuses Close.
+- **Pop from source.** Press More. The menu's transform origin is the More button. Press Share; the sheet anchors to the source's horizontal position, focuses Close, and hides the toolbar/tab bar/player/cluster so it never samples another glass surface.
 - **Press feedback.** Press any glass surface. It flexes, brightens, and shows a touch glow. The glow is disabled under reduced motion.
 - **Fallback.** Turn the refraction lens off. The interface remains legible with blur, tint, rim, and shadow.
 - **Accessibility.** Turn on Reduce transparency, Increase contrast, and Reduce motion. The material becomes frostier/opaque, the border strengthens, and the motion settles.
@@ -50,7 +50,7 @@ The panel is deliberately **not glass**. It sits outside the fake app so the lab
 
 ## Measured contrast
 
-`window.__demo.contrastReport()` returns the per-element ratios. The lowest visible ratio in the tested states is **5.39:1** (the half sheet on a light backdrop), above the 4.5:1 body-text threshold. The full sheet, compact mini-player, menu, and all base states also pass. Lighthouse on the same build reports **1.00 accessibility**, **1.00 best practices**, and **1.00 SEO**. See [`../docs/research/accessibility-report.md`](../docs/research/accessibility-report.md) for the table, method, and limitations.
+`window.__demo.contrastReport()` returns the per-element ratios. The lowest visible ratio in the tested resting states is **5.13:1** (the player subtitle on a light backdrop), above the 4.5:1 body-text threshold. The sheet, compact mini-player, menu, reduced settings, and Off state also pass. Lighthouse on the same build reports **1.00 accessibility**, **1.00 best practices**, and **1.00 SEO**, though Lighthouse cannot see text over the canvas/backdrop-filter; the in-page report covers that. See [`../docs/research/accessibility-report.md`](../docs/research/accessibility-report.md) for the table, method, and limitations.
 
 ## How it is built
 
@@ -59,7 +59,7 @@ The panel is deliberately **not glass**. It sits outside the fake app so the lab
 - `app.js` — aurora rendering, adaptive sampling, interactions, contrast report, and the `window.__demo` test API.
 - `lens.js` — pure SDF/displacement-field helpers plus the browser `attachLens` controller. Unit-tested with `node --test`.
 
-The demo caps the lens at four surfaces (toolbar, tab bar, player, cluster). The sheet and menu use Tier 1 blur only, because a large lens is both expensive and visually unnecessary.
+The demo caps the lens at four surfaces (toolbar, tab bar, player, cluster). The sheet and menu use Tier 1 blur only, because a large lens is both expensive and visually unnecessary. The tab bar and cluster detach their lens during size transitions and rebuild it afterward, so the displacement map is never stretched across an animation.
 
 ## Limitations
 

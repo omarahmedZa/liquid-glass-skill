@@ -50,6 +50,7 @@ let lastFrame = 0;
 let lastSample = 0;
 let staticDrawn = false;
 let lensControllers = new Map();
+const lensSuspendTimers = new Map();
 let lastFocus = null;
 let annotations = null;
 let clusterFocusTimer = 0;
@@ -200,6 +201,19 @@ function resizeAurora() {
   sampleBackdrop();
 }
 
+let auroraResizeTimer = 0;
+function scheduleAuroraResize() {
+  clearTimeout(auroraResizeTimer);
+  auroraResizeTimer = window.setTimeout(resizeAurora, 140);
+}
+
+let auroraObserver = null;
+if (aurora && typeof ResizeObserver !== "undefined") {
+  auroraObserver = new ResizeObserver(scheduleAuroraResize);
+  auroraObserver.observe(aurora);
+}
+window.addEventListener("resize", scheduleAuroraResize, { passive: true });
+
 function frame(now) {
   if (document.hidden) {
     requestAnimationFrame(frame);
@@ -311,10 +325,12 @@ function sampleBackdrop() {
       : element.dataset.tone || "dark";
     if (flips) element.dataset.tone = tone;
 
-    const alpha =
+    const baseAlpha =
       tone === "light"
         ? clamp(0.1 + luma * 0.12, 0.1, 0.24)
         : clamp(0.12 + (1 - luma) * 0.2, 0.12, 0.34);
+    const boost = parseFloat(getComputedStyle(element).getPropertyValue("--alpha-boost")) || 0;
+    const alpha = clamp(baseAlpha + boost, 0, 1);
 
     const base = tone === "light" ? [255, 255, 255] : [16, 19, 28];
     const tint = [r, g, b].map((value, index) =>
@@ -346,11 +362,10 @@ function parseTint(element) {
   const style = getComputedStyle(element);
   const raw = style.getPropertyValue("--tone-tint").trim();
   const numbers = (raw.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-  const baseAlpha = parseFloat(style.getPropertyValue("--tone-tint-a")) || 0.3;
-  const boost = parseFloat(style.getPropertyValue("--alpha-boost")) || 0;
+  const alpha = parseFloat(style.getPropertyValue("--tone-tint-a")) || 0.3;
   return {
     tint: numbers.length >= 3 ? numbers.slice(0, 3) : [16, 19, 28],
-    alpha: clamp(baseAlpha + boost, 0, 1),
+    alpha: clamp(alpha, 0, 1),
   };
 }
 
@@ -392,8 +407,36 @@ function isLargeText(element) {
   return size >= 24 || (size >= 18.66 && weight >= 700);
 }
 
+function effectiveOpacity(element) {
+  let node = element;
+  let opacity = 1;
+  while (node && node.nodeType === 1) {
+    const value = parseFloat(getComputedStyle(node).opacity);
+    if (Number.isFinite(value)) opacity *= value;
+    node = node.parentElement;
+  }
+  return clamp(opacity, 0, 1);
+}
+
+function compositeOver(foreground, background, alpha) {
+  const a = clamp(alpha, 0, 1);
+  return [
+    foreground[0] * a + background[0] * (1 - a),
+    foreground[1] * a + background[1] * (1 - a),
+    foreground[2] * a + background[2] * (1 - a),
+  ];
+}
+
+function textRatio(element, background) {
+  const raw = parseColor(getComputedStyle(element).color) || [255, 255, 255, 1];
+  const alpha = clamp((raw[3] ?? 1) * effectiveOpacity(element), 0, 1);
+  return contrastRatio(compositeOver(raw, background, alpha), background);
+}
+
 function contrastReport() {
   const chromeVisible = !state.sheetOpen;
+  const panelVisible = () => !mobileQuery?.matches || panel.classList.contains("open");
+  const panelBg = [16, 19, 27];
   const targets = [
     {
       label: "Toolbar title",
@@ -408,9 +451,27 @@ function contrastReport() {
       visible: () => chromeVisible,
     },
     {
-      label: "Tab label",
-      element: $('.tab[aria-selected="true"] span'),
+      label: "Selected tab",
+      element: $('.tab[aria-current="page"] span'),
       background: () => glassBackground(tabbar),
+      visible: () => chromeVisible && !state.tabCompact,
+    },
+    {
+      label: "Unselected tab",
+      element: $('.tab:not([aria-current="page"]) span'),
+      background: () => glassBackground(tabbar),
+      visible: () => chromeVisible && !state.tabCompact,
+    },
+    {
+      label: "Player title",
+      element: $(".play-title"),
+      background: () => glassBackground(playPill),
+      visible: () => chromeVisible && !state.tabCompact,
+    },
+    {
+      label: "Player subtitle",
+      element: $(".play-sub"),
+      background: () => glassBackground(playPill),
       visible: () => chromeVisible && !state.tabCompact,
     },
     {
@@ -420,10 +481,58 @@ function contrastReport() {
       visible: () => chromeVisible && state.tabCompact,
     },
     {
-      label: "Player title",
-      element: $(".play-title"),
-      background: () => glassBackground(playPill),
-      visible: () => chromeVisible && !state.tabCompact,
+      label: "Mini player subtitle",
+      element: $(".mini-copy small"),
+      background: () => glassBackground(tabbar),
+      visible: () => chromeVisible && state.tabCompact,
+    },
+    {
+      label: "Hero title",
+      element: $("#hero h1"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Hero copy",
+      element: $(".hero-copy"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Hero meta",
+      element: $(".hero-meta"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Section heading",
+      element: $(".section-head h2"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Section time",
+      element: $(".section-head span"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Moment title",
+      element: $(".moment-copy h3"),
+      background: () => [11, 15, 24],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Moment meta",
+      element: $(".moment-copy p"),
+      background: () => [11, 15, 24],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Moment tag",
+      element: $(".moment-tag"),
+      background: () => [11, 15, 24],
+      visible: () => chromeVisible,
     },
     {
       label: "Sheet title",
@@ -438,31 +547,48 @@ function contrastReport() {
       visible: () => state.sheetOpen,
     },
     {
+      label: "Sheet action",
+      element: $(".share-target"),
+      background: () => compositeOver([255, 255, 255], glassBackground(sheet), 0.08),
+      visible: () => state.sheetOpen,
+    },
+    {
       label: "Menu item",
       element: $(".menu-item"),
       background: () => glassBackground(menu),
       visible: () => state.menuOpen,
     },
     {
-      label: "Hero title",
-      element: $("#hero h1"),
-      background: () => [8, 11, 18],
-      visible: () => chromeVisible,
+      label: "Panel kicker",
+      element: $(".panel-kicker"),
+      background: () => panelBg,
+      visible: panelVisible,
     },
     {
-      label: "Moment title",
-      element: $(".moment-copy h3"),
-      background: () => [11, 15, 24],
-      visible: () => chromeVisible,
+      label: "Panel label",
+      element: $(".control-label"),
+      background: () => panelBg,
+      visible: panelVisible,
+    },
+    {
+      label: "Panel copy",
+      element: $(".panel-copy"),
+      background: () => panelBg,
+      visible: panelVisible,
+    },
+    {
+      label: "Panel footer",
+      element: $(".panel-foot"),
+      background: () => panelBg,
+      visible: panelVisible,
     },
   ];
 
   return targets
     .filter((target) => target.element && (!target.visible || target.visible()))
     .map((target) => {
-      const foreground = parseColor(getComputedStyle(target.element).color) || [255, 255, 255];
       const background = target.background();
-      const ratio = contrastRatio(foreground, background);
+      const ratio = textRatio(target.element, background);
       const threshold = isLargeText(target.element) ? 3 : 4.5;
       return {
         label: target.label,
@@ -480,7 +606,7 @@ function updateContrastSummary() {
   const lowest = report.reduce((min, item) => (item.ratio < min.ratio ? item : min), report[0]);
   const pass = report.every((item) => item.pass);
   contrastReportEl.textContent = pass
-    ? `Lowest ${lowest.ratio}:1 (${lowest.label}) · WCAG 2.2 AA pass.`
+    ? `Lowest ${lowest.ratio}:1 (${lowest.label}) · WCAG 2.2 AA pass (sampled backdrop).`
     : `Lowest ${lowest.ratio}:1 (${lowest.label}) · needs tuning.`;
   contrastReportEl.dataset.pass = pass ? "true" : "false";
   contrastReportEl.style.color = pass ? "" : "#ffb4a2";
@@ -492,6 +618,7 @@ function updateContrastSummary() {
 
 function setTabCompact(compact) {
   if (state.tabCompact === compact) return;
+  suspendLens(tabbar, 420);
   state.tabCompact = compact;
   tabbar.classList.toggle("compact", compact);
   playPill.classList.toggle("compact", compact);
@@ -527,6 +654,8 @@ function pressGlass(event) {
    -------------------------------------------------------------------------- */
 
 function setCluster(open) {
+  if (state.clusterOpen === open) return;
+  suspendLens(cluster, 480);
   state.clusterOpen = open;
   cluster.classList.toggle("open", open);
   clusterToggle.setAttribute("aria-expanded", String(open));
@@ -535,6 +664,8 @@ function setCluster(open) {
   clearTimeout(clusterFocusTimer);
   if (open) {
     clusterFocusTimer = window.setTimeout(() => $(".cluster-action", cluster)?.focus(), 260);
+  } else if (cluster.contains(document.activeElement) && document.activeElement !== clusterToggle) {
+    clusterToggle.focus();
   }
 }
 
@@ -548,16 +679,24 @@ function setSheetFull(full) {
   if (sheetExpand) {
     sheetExpand.setAttribute("aria-label", full ? "Collapse sheet" : "Expand sheet");
   }
+  window.setTimeout(sampleBackdrop, 320);
 }
 
 function openSheet() {
   if (state.sheetOpen) return;
+  if (panel.classList.contains("open")) {
+    panel.classList.remove("open");
+    panelToggle.setAttribute("aria-expanded", "false");
+    syncPanelA11y();
+  }
   lastFocus = document.activeElement;
   state.sheetOpen = true;
   state.sheetFull = false;
+  app.classList.add("sheet-open");
   sheet.classList.remove("full");
   sheet.classList.add("open");
   sheetScrim.classList.add("open");
+  syncOverlayState();
   sheet.setAttribute("aria-hidden", "false");
   sheet.setAttribute("role", "dialog");
   sheet.setAttribute("aria-modal", "true");
@@ -576,9 +715,11 @@ function closeSheet() {
   clearTimeout(sheetFocusTimer);
   state.sheetOpen = false;
   state.sheetFull = false;
+  app.classList.remove("sheet-open");
   sheet.classList.remove("open", "full");
   sheetScrim.classList.remove("open");
   sheet.setAttribute("aria-hidden", "true");
+  syncOverlayState();
   sheet.removeAttribute("role");
   sheet.removeAttribute("aria-modal");
   if (lastFocus instanceof HTMLElement) lastFocus.focus();
@@ -608,6 +749,11 @@ function trapSheetFocus(event) {
 
 function openMenu() {
   if (state.menuOpen) return;
+  if (panel.classList.contains("open")) {
+    panel.classList.remove("open");
+    panelToggle.setAttribute("aria-expanded", "false");
+    syncPanelA11y();
+  }
   state.menuOpen = true;
   const appRect = app.getBoundingClientRect();
   const source = moreButton.getBoundingClientRect();
@@ -617,6 +763,7 @@ function openMenu() {
   menu.classList.add("open");
   menu.setAttribute("aria-hidden", "false");
   moreButton.setAttribute("aria-expanded", "true");
+  syncOverlayState();
   clearTimeout(menuFocusTimer);
   menuFocusTimer = window.setTimeout(() => $(".menu-item", menu)?.focus(), 60);
 }
@@ -628,6 +775,7 @@ function closeMenu(restoreFocus = true) {
   menu.classList.remove("open");
   menu.setAttribute("aria-hidden", "true");
   moreButton.setAttribute("aria-expanded", "false");
+  syncOverlayState();
   if (restoreFocus) moreButton.focus();
 }
 
@@ -663,6 +811,20 @@ function applyLensState() {
     });
     lensControllers.set(element, controller);
   }
+}
+
+function suspendLens(element, duration = 420) {
+  const controller = lensControllers.get(element);
+  if (controller) {
+    controller.destroy();
+    lensControllers.delete(element);
+  }
+  clearTimeout(lensSuspendTimers.get(element));
+  const timer = window.setTimeout(() => {
+    lensSuspendTimers.delete(element);
+    applyLensState();
+  }, duration);
+  lensSuspendTimers.set(element, timer);
 }
 
 function syncRadio(name, value) {
@@ -710,10 +872,11 @@ function setContrast(value) {
 }
 
 function setMotion(value) {
-  state.motion = value;
+  const forced = Boolean(reducedMotionQuery?.matches);
+  state.motion = forced ? true : value;
   const input = $("#reduceMotion");
-  if (input) input.checked = value;
-  if (value) document.documentElement.dataset.motion = "reduce";
+  if (input) input.checked = state.motion;
+  if (state.motion) document.documentElement.dataset.motion = "reduce";
   else delete document.documentElement.dataset.motion;
   staticDrawn = false;
 }
@@ -722,6 +885,7 @@ function buildAnnotations() {
   if (annotations) return annotations;
   annotations = document.createElement("div");
   annotations.id = "annotations";
+  annotations.setAttribute("aria-hidden", "true");
   const items = [
     { text: "Lensing + rim", style: { top: "92px", left: "24px" } },
     { text: "Functional layer", style: { bottom: "148px", left: "24px" } },
@@ -746,6 +910,10 @@ function setAnnotate(value) {
   if (input) input.checked = value;
   const layer = buildAnnotations();
   layer.classList.toggle("visible", value);
+}
+
+function syncOverlayState() {
+  document.body.classList.toggle("overlay-open", state.sheetOpen || state.menuOpen);
 }
 
 function syncPanelA11y() {
@@ -804,6 +972,11 @@ panelToggle.addEventListener("click", () => {
   const open = panel.classList.toggle("open");
   panelToggle.setAttribute("aria-expanded", String(open));
   syncPanelA11y();
+  if (open) {
+    window.setTimeout(() => panel.querySelector("input, button")?.focus(), 120);
+  } else {
+    panelToggle.focus();
+  }
 });
 
 document.addEventListener(
@@ -824,6 +997,7 @@ document.addEventListener(
       panel.classList.remove("open");
       panelToggle.setAttribute("aria-expanded", "false");
       syncPanelA11y();
+      panelToggle.focus();
     }
   },
   { passive: true },
@@ -838,6 +1012,7 @@ document.addEventListener("keydown", (event) => {
       panel.classList.remove("open");
       panelToggle.setAttribute("aria-expanded", "false");
       syncPanelA11y();
+      panelToggle.focus();
     }
   }
   trapSheetFocus(event);
@@ -894,6 +1069,7 @@ mobileQuery?.addEventListener?.("change", syncPanelA11y);
 
 document.documentElement.dataset.material = state.material;
 syncPanelA11y();
+syncOverlayState();
 resizeAurora();
 applyLensState();
 sampleBackdrop();

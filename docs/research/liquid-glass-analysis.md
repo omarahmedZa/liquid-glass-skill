@@ -1,6 +1,6 @@
 # Liquid Glass: A Working Analysis
 
-**Version note:** current as of **December 2026**. The WWDC25 sessions introduced Liquid Glass; the 2027 releases refined it (including a user tint slider, inactive-window dimming, resizable iPhone windows, and toolbar overflow behavior). WWDC25 remains the clearest explanation of the principles, but it is not the last word on the material. Verify API details against the current SDK.
+**Version note:** current as of **December 2026**. The WWDC25 sessions introduced Liquid Glass; the 2027 OS releases (iOS 27-era) refined it (including a user tint slider, inactive-window dimming, resizable iPhone windows, and toolbar overflow behavior). WWDC25 remains the clearest explanation of the principles, but it is not the last word on the material. Verify API details against the current SDK.
 
 This is an independent educational analysis. It is **not affiliated with Apple**. "Liquid Glass" is Apple's term, used descriptively. Claims marked **Apple-documented** come from Apple's documentation or sessions; claims marked as a **working heuristic** are synthesis from those sources.
 
@@ -136,6 +136,7 @@ Motion must be interruptible, brief, and optional. Reduced motion removes elasti
 | Clear needs media, dimming, and bold content above. | Apple-documented | WWDC25 219 / HIG Materials | "Clear should only be used when these 3 conditions are met." |
 | Glass belongs in the functional layer, not the content layer. | Apple-documented | HIG Materials | "Don't use Liquid Glass in the content layer." |
 | Menus pop open from their source control. | Apple-documented | WWDC25 219 | "When showing a menu, the bubble simply pops open to reveal the content contained within." |
+| Action sheets spring from their source action. | Apple-documented | WWDC25 356 | "Now, it springs from the action itself, which serves as the source for the action sheet." |
 | Touch produces a glow that spreads through the material. | Apple-documented | WWDC25 219 | "Starting right under your fingertips, the glow spreads throughout the element and onto any Liquid Glass elements nearby." |
 | Reduced Transparency, Increased Contrast, and Reduced Motion modify the material. | Apple-documented | WWDC25 219 / HIG Accessibility | "Reduced Transparency makes Liquid Glass frostier... Increased contrast makes elements predominantly black or white... Reduced Motion decreases the intensity of some effects and disables any elastic properties." |
 | Use glass sparingly and avoid overusing custom effects. | Apple-documented | Apple — Adopting Liquid Glass | "Avoid overusing Liquid Glass effects... Limit these effects to the most important functional elements." |
@@ -185,7 +186,7 @@ Motion must be interruptible, brief, and optional. Reduced motion removes elasti
 
 **Web fidelity gap.** Safari and Firefox do not render SVG backdrop filters. The fallback must be good enough to ship. Chromium-only refraction is an enhancement, not the product.
 
-**Version churn.** Apple refined the material in the 2027 releases. APIs and appearance can change. The principles are stable; the implementation details are not. Date the work and verify the SDK.
+**Version churn.** Apple refined the material in the 2027 OS releases (iOS 27-era). APIs and appearance can change. The principles are stable; the implementation details are not. Date the work and verify the SDK.
 
 ## Sources
 
