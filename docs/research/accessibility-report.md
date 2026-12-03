@@ -105,6 +105,7 @@ This is still an automated desktop audit. It does not replace manual screen-read
 - Tabs use `role="tablist"` / `role="tab"` and `aria-selected`.
 - The sheet is a dialog with `aria-modal="true"` while open; focus moves to Close and returns to Share on close.
 - The menu focuses its first item and returns focus to More on close.
+- On mobile, the closed control-panel drawer is `inert` and `aria-hidden`; opening it removes both. This keeps its controls out of the tab order while it is offscreen.
 - Focus is visible on all controls (`outline: 2px solid var(--accent)`).
 - Icon buttons are 36–44 px; tabs are 52 px; share targets are 40 px; panel switch rows are at least 24 px tall. This exceeds the 24×24 minimum.
 

@@ -1,6 +1,6 @@
 ---
 name: liquid-glass
-description: Design and implement Apple-inspired Liquid Glass interfaces. Use when asked for Liquid Glass, Apple glass, the iOS 26/27 look, a frosted or translucent interface, a depth or hierarchy refresh, or a review of a glass UI. Decides where glass belongs, specifies optics, geometry, and motion, and ships accessible web or SwiftUI implementations.
+description: Design and implement Apple-inspired Liquid Glass interfaces. Use when asked for Liquid Glass, Apple glass, the iOS 26/27 look, a frosted or translucent interface, a depth or hierarchy refresh, or a review of a glass UI. Decides where glass belongs, specifies optics, geometry, and motion, and ships accessible web, SwiftUI, or Compose implementations.
 ---
 
 # Liquid Glass

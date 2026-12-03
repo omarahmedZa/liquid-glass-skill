@@ -47,7 +47,7 @@ Or clone the repo and point the agent at `SKILL.md`:
 git clone https://github.com/omarahmedZa/liquid-glass-skill.git
 ```
 
-The skill is written for any agent that can read Markdown. The web and SwiftUI references are implementation appendices; the three lenses are platform-independent.
+The skill is written for any agent that can read Markdown. The web, SwiftUI, and Android/Compose references are implementation appendices; the three lenses are platform-independent.
 
 ## Use it
 

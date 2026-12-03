@@ -123,7 +123,7 @@ It can claim a coherent functional layer, one accent, a legible bar, a specular 
 
 ## Sources
 
-- [Android Developers — `Modifier.blur`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).blur(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.BlurredEdgeTreatment))
+- [Android Developers — `Modifier`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier) (see `blur`)
 - [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect)
 - [Android Developers — Accessibility](https://developer.android.com/guide/topics/ui/accessibility)
 - [Android Developers — Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3)

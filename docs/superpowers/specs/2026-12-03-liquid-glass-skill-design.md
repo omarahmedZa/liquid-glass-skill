@@ -337,6 +337,19 @@ liquid-glass-skill/
 - Whether to deploy GitHub Pages; not in scope for this approval.
 - Exact wording of the README and research document.
 
+## Post-approval addition (2026-12-03)
+
+The skill usability test found a real gap: the approved "universal" scope had web and SwiftUI appendices but no Android/Compose path. Android has no system Liquid Glass and `Modifier.blur` does not blur the backdrop, so an Android agent had to invent the entire strategy.
+
+Added during execution, within the approved universal goal:
+
+- `references/implementation-android.md` — Tier A scrim + tint + rim, Tier B Haze/`RenderEffect` blur, Android tokens, geometry, motion, accessibility, performance, palette, and migration.
+- A short Android quick-rules section and reference link in `SKILL.md`.
+- Android sources, README map entry, and content tests.
+- Clarifications for settings forms, transient menu overlap, ambient motion, the high-alpha threshold, and product decisions that reject the material.
+
+This completes the platform coverage; it does not change the layer model, the demo, or the public-repo decision.
+
 ## Approval
 
 Approval of this document authorizes implementation of the skill, references, research document, demo, and public GitHub repo as described above.

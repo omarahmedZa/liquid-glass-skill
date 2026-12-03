@@ -52,6 +52,11 @@ let staticDrawn = false;
 let lensControllers = new Map();
 let lastFocus = null;
 let annotations = null;
+let clusterFocusTimer = 0;
+let sheetFocusTimer = 0;
+let menuFocusTimer = 0;
+
+const mobileQuery = window.matchMedia?.("(max-width: 900px)");
 
 /* --------------------------------------------------------------------------
    Aurora
@@ -527,8 +532,9 @@ function setCluster(open) {
   clusterToggle.setAttribute("aria-expanded", String(open));
   const actions = $(".cluster-actions", cluster);
   if (actions) actions.setAttribute("aria-hidden", String(!open));
+  clearTimeout(clusterFocusTimer);
   if (open) {
-    window.setTimeout(() => $(".cluster-action", cluster)?.focus(), 260);
+    clusterFocusTimer = window.setTimeout(() => $(".cluster-action", cluster)?.focus(), 260);
   }
 }
 
@@ -561,11 +567,13 @@ function openSheet() {
   const source = shareButton.getBoundingClientRect();
   const origin = clamp(source.left + source.width / 2 - appRect.left, 24, appRect.width - 24);
   sheet.style.transformOrigin = `${origin}px 100%`;
-  window.setTimeout(() => sheetClose?.focus(), 80);
+  clearTimeout(sheetFocusTimer);
+  sheetFocusTimer = window.setTimeout(() => sheetClose?.focus(), 80);
 }
 
 function closeSheet() {
   if (!state.sheetOpen) return;
+  clearTimeout(sheetFocusTimer);
   state.sheetOpen = false;
   state.sheetFull = false;
   sheet.classList.remove("open", "full");
@@ -609,11 +617,13 @@ function openMenu() {
   menu.classList.add("open");
   menu.setAttribute("aria-hidden", "false");
   moreButton.setAttribute("aria-expanded", "true");
-  window.setTimeout(() => $(".menu-item", menu)?.focus(), 60);
+  clearTimeout(menuFocusTimer);
+  menuFocusTimer = window.setTimeout(() => $(".menu-item", menu)?.focus(), 60);
 }
 
 function closeMenu(restoreFocus = true) {
   if (!state.menuOpen) return;
+  clearTimeout(menuFocusTimer);
   state.menuOpen = false;
   menu.classList.remove("open");
   menu.setAttribute("aria-hidden", "true");
@@ -738,6 +748,17 @@ function setAnnotate(value) {
   layer.classList.toggle("visible", value);
 }
 
+function syncPanelA11y() {
+  const hidden = Boolean(mobileQuery?.matches) && !panel.classList.contains("open");
+  if (hidden) {
+    panel.setAttribute("inert", "");
+    panel.setAttribute("aria-hidden", "true");
+  } else {
+    panel.removeAttribute("inert");
+    panel.removeAttribute("aria-hidden");
+  }
+}
+
 /* --------------------------------------------------------------------------
    Events
    -------------------------------------------------------------------------- */
@@ -782,6 +803,7 @@ $$(".menu-item", menu).forEach((item) => {
 panelToggle.addEventListener("click", () => {
   const open = panel.classList.toggle("open");
   panelToggle.setAttribute("aria-expanded", String(open));
+  syncPanelA11y();
 });
 
 document.addEventListener(
@@ -801,6 +823,7 @@ document.addEventListener(
     ) {
       panel.classList.remove("open");
       panelToggle.setAttribute("aria-expanded", "false");
+      syncPanelA11y();
     }
   },
   { passive: true },
@@ -814,6 +837,7 @@ document.addEventListener("keydown", (event) => {
     else if (panel.classList.contains("open")) {
       panel.classList.remove("open");
       panelToggle.setAttribute("aria-expanded", "false");
+      syncPanelA11y();
     }
   }
   trapSheetFocus(event);
@@ -862,12 +886,14 @@ if (moreContrastQuery?.matches) setContrast(true);
 reducedTransparencyQuery?.addEventListener?.("change", (event) => setTransparency(event.matches));
 reducedMotionQuery?.addEventListener?.("change", (event) => setMotion(event.matches));
 moreContrastQuery?.addEventListener?.("change", (event) => setContrast(event.matches));
+mobileQuery?.addEventListener?.("change", syncPanelA11y);
 
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
 
 document.documentElement.dataset.material = state.material;
+syncPanelA11y();
 resizeAurora();
 applyLensState();
 sampleBackdrop();

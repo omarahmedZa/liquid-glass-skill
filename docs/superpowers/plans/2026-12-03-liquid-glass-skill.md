@@ -50,7 +50,7 @@
 - [ ] **Step 1: Initialize the repo and write the validation harness first**
 
 ```bash
-cd "/home/steve/Documents/Default Project/liquid-glass-skill"
+cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 git init -b main
 ```
 
@@ -692,7 +692,7 @@ git commit -m "docs: add public README and demo guide"
 
 Dispatch a fresh general-purpose subagent with only this brief and the repo path:
 
-> You are an agent asked to "apply Liquid Glass to this settings dashboard." Read `/home/steve/Documents/Default Project/liquid-glass-skill/SKILL.md` and the references it points to. Produce a short implementation plan: which surfaces get glass, which variant, the optics values, the motion, and the accessibility checks. Do not write code. Report any place where the skill left you guessing.
+> You are an agent asked to "apply Liquid Glass to this settings dashboard." Read `<repo-root>/SKILL.md` and the references it points to. Produce a short implementation plan: which surfaces get glass, which variant, the optics values, the motion, and the accessibility checks. Do not write code. Report any place where the skill left you guessing.
 
 Evaluate:
 - Did it audit layers before choosing glass?
@@ -732,8 +732,7 @@ Expected: public repo URL. The `v1.0.0` tag is created after the final commit in
 - [ ] **Step 4: Verify from a clean clone**
 
 ```bash
-cd /tmp/opencode
-rm -rf liquid-glass-skill-clone
+cd "$(mktemp -d)"
 git clone git@github.com:omarahmedZa/liquid-glass-skill.git liquid-glass-skill-clone
 cd liquid-glass-skill-clone
 npm test

@@ -12,7 +12,7 @@ All links accessed **2026-12-03**. Apple's documentation is the authority for Ap
 - [HIG — App icons](https://developer.apple.com/design/human-interface-guidelines/app-icons) — layered icons, specular/refraction, filled shapes.
 - [HIG — Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) — Reduce Transparency, Increase Contrast, Reduce Motion.
 - [Applying Liquid Glass to custom views](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) — `glassEffect`, containers, morph transitions.
-- [SwiftUI `glassEffect`](https://developer.apple.com/documentation/swiftui/view/glasseffect(_:in:)) — API reference.
+- [SwiftUI `glassEffect`](https://developer.apple.com/documentation/swiftui/view/glasseffect%28_%3Ain%3A%29) — API reference.
 - [SwiftUI `GlassEffectContainer`](https://developer.apple.com/documentation/swiftui/glasseffectcontainer) — grouping and sampling.
 - [Apple Newsroom — A delightful and elegant new software design](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/) — launch framing, specular highlights, concentricity.
 
@@ -40,7 +40,7 @@ All links accessed **2026-12-03**. Apple's documentation is the authority for Ap
 
 ## Android / Compose references
 
-- [Android Developers — `Modifier.blur`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier#(androidx.compose.ui.Modifier).blur(androidx.compose.ui.unit.Dp,androidx.compose.ui.graphics.BlurredEdgeTreatment)) — blurs the element, not the backdrop.
+- [Android Developers — `Modifier`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier) — see `blur`; it blurs the element, not the backdrop.
 - [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect) — API 31+ capture/effect path.
 - [Android Developers — Accessibility](https://developer.android.com/guide/topics/ui/accessibility) — semantics, TalkBack, touch targets.
 - [Android Developers — Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3) — the standard component layer.
