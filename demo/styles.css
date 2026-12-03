@@ -125,14 +125,16 @@ button:focus-visible,
 /* ---------- Glass material ---------- */
 
 .glass {
-  --tone-tint: 16 19 28;
-  --tone-tint-a: 0.34;
+  --alpha-boost: 0;
+  --tone-tint: var(--sample-tint, 16 19 28);
+  --tone-tint-a: calc(var(--sample-alpha, 0.34) + var(--alpha-boost));
   --tone-ink: 248 250 255;
   --tone-border: rgba(255, 255, 255, 0.24);
   --tone-rim: rgba(255, 255, 255, 0.36);
   --tone-shadow: rgba(0, 0, 0, 0.3);
 
   position: absolute;
+  overflow: hidden;
   background: rgb(var(--tone-tint) / var(--tone-tint-a));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) var(--lens,);
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) var(--lens,);
@@ -147,12 +149,52 @@ button:focus-visible,
   transition:
     background-color 260ms ease,
     border-color 260ms ease,
-    color 260ms ease;
+    color 260ms ease,
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+.glass.touch-glow::after {
+  content: "";
+  position: absolute;
+  left: var(--px, 50%);
+  top: var(--py, 50%);
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.34), transparent 68%);
+  mix-blend-mode: screen;
+  animation: glass-glow 380ms ease-out forwards;
+  z-index: 3;
+}
+
+@keyframes glass-glow {
+  from {
+    opacity: 0.85;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+#toolbar.pressed,
+#tabbar.pressed,
+#playPill.pressed,
+#cluster.pressed {
+  transform: scale(0.985);
+}
+
+.glass.pressed {
+  filter: brightness(1.06);
 }
 
 .glass[data-tone="light"] {
-  --tone-tint: 255 255 255;
-  --tone-tint-a: 0.2;
+  --tone-tint: var(--sample-tint, 255 255 255);
+  --tone-tint-a: calc(var(--sample-alpha, 0.2) + var(--alpha-boost));
   --tone-ink: 14 17 25;
   --tone-border: rgba(255, 255, 255, 0.58);
   --tone-rim: rgba(255, 255, 255, 0.78);
@@ -160,8 +202,8 @@ button:focus-visible,
 }
 
 .glass[data-tone="dark"] {
-  --tone-tint: 16 19 28;
-  --tone-tint-a: 0.34;
+  --tone-tint: var(--sample-tint, 16 19 28);
+  --tone-tint-a: calc(var(--sample-alpha, 0.34) + var(--alpha-boost));
   --tone-ink: 248 250 255;
   --tone-border: rgba(255, 255, 255, 0.24);
   --tone-rim: rgba(255, 255, 255, 0.36);
@@ -526,6 +568,163 @@ button:focus-visible,
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
+.tabbar-player {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  padding: 0 6px;
+}
+
+.mini-art {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background:
+    radial-gradient(circle at 30% 20%, #b7f7ff, transparent 42%),
+    linear-gradient(135deg, #6d5cff, #ff7a59);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.mini-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.1;
+}
+
+.mini-copy span {
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-copy small {
+  font-size: 8.5px;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+.mini-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 14px;
+  opacity: 0.5;
+}
+
+.mini-wave i {
+  display: block;
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.mini-wave i:nth-child(1) { height: 5px; }
+.mini-wave i:nth-child(2) { height: 10px; }
+.mini-wave i:nth-child(3) { height: 7px; }
+.mini-wave i:nth-child(4) { height: 13px; }
+
+.mini-play {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  cursor: pointer;
+}
+
+.mini-play svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.glass[data-tone="light"] .mini-play {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.07);
+}
+
+#tabbar {
+  transition:
+    height 220ms cubic-bezier(0.32, 0.72, 0, 1),
+    padding 220ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 220ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+#tabbar.compact {
+  height: 50px;
+  padding: 5px 6px;
+  border-radius: 25px;
+}
+
+#tabbar.compact .tabbar-player {
+  display: flex;
+}
+
+#tabbar.compact .tab {
+  flex: 0 0 46px;
+  height: 38px;
+  gap: 0;
+  font-size: 0;
+}
+
+#tabbar.compact .tab span {
+  display: none;
+}
+
+#tabbar.compact .tab:nth-child(3),
+#tabbar.compact .tab:nth-child(5) {
+  display: none;
+}
+
+#tabbar.compact .tab svg {
+  width: 19px;
+  height: 19px;
+}
+
+#playPill {
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 0s,
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    filter 160ms ease;
+}
+
+#playPill.compact {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.96);
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 240ms,
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    filter 160ms ease;
+}
+
 /* ---------- Player ---------- */
 
 #playPill {
@@ -621,12 +820,80 @@ button:focus-visible,
   z-index: 28;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
+  justify-content: flex-end;
+  padding: 0 6px 0 0;
+  border-radius: 28px;
+  transition:
+    width 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease,
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+#cluster.open {
+  width: 202px;
+}
+
+.cluster-actions {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  display: flex;
+  gap: 2px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(-8px);
+  transition:
+    opacity 220ms ease,
+    transform 280ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 280ms;
+}
+
+#cluster.open .cluster-actions {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  transition:
+    opacity 220ms ease,
+    transform 280ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 0s;
+}
+
+.cluster-action {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
   border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cluster-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cluster-action svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 #clusterToggle {
+  position: absolute;
+  right: 6px;
+  top: 6px;
   width: 44px;
   height: 44px;
   display: grid;
@@ -641,6 +908,11 @@ button:focus-visible,
 #clusterToggle svg {
   width: 22px;
   height: 22px;
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#cluster.open #clusterToggle svg {
+  transform: rotate(45deg);
 }
 
 /* ---------- Sheet ---------- */
@@ -661,6 +933,7 @@ button:focus-visible,
 }
 
 #sheet {
+  --alpha-boost: 0.08;
   left: 12px;
   right: 12px;
   bottom: 12px;
@@ -668,19 +941,28 @@ button:focus-visible,
   z-index: 45;
   padding: 10px 18px 18px;
   overflow: hidden;
+  visibility: hidden;
   border-radius: 28px;
   transform: translateY(calc(100% + 24px));
   transition:
     transform 450ms cubic-bezier(0.32, 0.72, 0, 1),
     height 450ms cubic-bezier(0.32, 0.72, 0, 1),
-    border-radius 450ms cubic-bezier(0.32, 0.72, 0, 1);
+    border-radius 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 450ms;
 }
 
 #sheet.open {
+  visibility: visible;
   transform: translateY(0);
+  transition:
+    transform 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 450ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s 0s;
 }
 
 #sheet.full {
+  --alpha-boost: 0.42;
   bottom: 0;
   height: 92%;
   border-radius: 28px 28px 0 0;
@@ -721,6 +1003,14 @@ button:focus-visible,
 .sheet-actions .icon-btn {
   width: 36px;
   height: 36px;
+}
+
+#sheetExpand svg {
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#sheet.full #sheetExpand svg {
+  transform: rotate(180deg);
 }
 
 .share-grid {
@@ -783,25 +1073,33 @@ button:focus-visible,
 /* ---------- Menu ---------- */
 
 #menu {
+  --alpha-boost: 0.16;
   top: calc(78px + var(--safe-top));
   right: 18px;
   width: 216px;
   z-index: 50;
   padding: 6px;
   border-radius: 18px;
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px) scale(0.92);
   transform-origin: top right;
   transition:
     opacity 200ms ease,
-    transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1);
+    transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 240ms;
 }
 
 #menu.open {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    visibility 0s 0s;
 }
 
 .menu-item {
@@ -828,6 +1126,36 @@ button:focus-visible,
   flex: none;
   text-align: center;
   opacity: 0.78;
+}
+
+/* ---------- Teaching annotations ---------- */
+
+#annotations {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  pointer-events: none;
+}
+
+#annotations.visible {
+  display: block;
+}
+
+.annotation {
+  position: absolute;
+  max-width: 142px;
+  padding: 4px 7px;
+  border: 1px solid rgba(255, 138, 102, 0.45);
+  border-radius: 7px;
+  background: rgba(10, 13, 20, 0.9);
+  color: #ffd7c9;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 /* ---------- Control panel ---------- */
@@ -1070,6 +1398,7 @@ code {
 
 [data-material="off"] .glass {
   --glass-blur: 0px;
+  --tone-tint: 16 19 28;
   --tone-tint-a: 0.94;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -1078,6 +1407,7 @@ code {
 /* ---------- Reduced settings ---------- */
 
 [data-transparency="reduce"] .glass {
+  --tone-tint: 16 19 28;
   --tone-tint-a: 0.94;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -1090,6 +1420,7 @@ code {
 [data-contrast="high"] .glass {
   border-width: 2px;
   border-color: currentColor;
+  --tone-tint: 16 19 28;
   --tone-tint-a: 0.94;
 }
 
@@ -1104,6 +1435,7 @@ code {
 
 @media (prefers-reduced-transparency: reduce) {
   .glass {
+    --tone-tint: 16 19 28;
     --tone-tint-a: 0.94;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -1116,6 +1448,7 @@ code {
 
 @media (prefers-contrast: more) {
   .glass {
+    --tone-tint: 16 19 28;
     --tone-tint-a: 0.94;
     border-width: 2px;
     border-color: currentColor;

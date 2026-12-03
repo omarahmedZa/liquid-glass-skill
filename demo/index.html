@@ -16,7 +16,7 @@
           <div class="app">
             <div id="scrollEdge" aria-hidden="true"></div>
 
-            <header id="toolbar" class="glass" data-lens data-adapt="flip" data-tone="light">
+            <header id="toolbar" class="glass" data-lens data-adapt="flip" data-tone="dark">
               <button class="icon-btn" type="button" aria-label="Back">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -93,6 +93,17 @@
             </div>
 
             <div id="cluster" class="glass" data-lens data-adapt="flip" data-tone="dark" aria-label="Actions">
+              <div class="cluster-actions" aria-hidden="true">
+                <button class="cluster-action" type="button" aria-label="Favorite">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8L12 4z" /></svg>
+                </button>
+                <button class="cluster-action" type="button" aria-label="Download">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14" /></svg>
+                </button>
+                <button class="cluster-action" type="button" aria-label="Share">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M6 12v7h12v-7" /></svg>
+                </button>
+              </div>
               <button id="clusterToggle" type="button" aria-label="Open actions" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" /></svg>
               </button>
@@ -131,6 +142,14 @@
             </div>
 
             <nav id="tabbar" class="glass" data-lens data-adapt="flip" data-tone="dark" aria-label="Primary">
+              <div class="tabbar-player" aria-hidden="true">
+                <div class="mini-art"></div>
+                <div class="mini-copy"><span>Northern Lights</span><small>4:32</small></div>
+                <span class="mini-wave"><i></i><i></i><i></i><i></i></span>
+                <button class="mini-play" type="button" aria-label="Play ambient mix">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                </button>
+              </div>
               <button class="tab" type="button" aria-selected="true">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></svg>
                 <span>Library</span>
