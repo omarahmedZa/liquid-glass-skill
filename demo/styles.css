@@ -933,7 +933,7 @@ button:focus-visible,
 }
 
 #sheet {
-  --alpha-boost: 0.08;
+  --alpha-boost: 0.44;
   left: 12px;
   right: 12px;
   bottom: 12px;
@@ -962,7 +962,7 @@ button:focus-visible,
 }
 
 #sheet.full {
-  --alpha-boost: 0.42;
+  --alpha-boost: 0.56;
   bottom: 0;
   height: 92%;
   border-radius: 28px 28px 0 0;
@@ -1433,6 +1433,17 @@ code {
   scroll-behavior: auto !important;
 }
 
+[data-motion="reduce"] #toolbar.pressed,
+[data-motion="reduce"] #tabbar.pressed,
+[data-motion="reduce"] #playPill.pressed,
+[data-motion="reduce"] #cluster.pressed {
+  transform: none !important;
+}
+
+[data-motion="reduce"] .glass.touch-glow::after {
+  display: none;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     --tone-tint: 16 19 28;
@@ -1463,6 +1474,17 @@ code {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
+  }
+
+  #toolbar.pressed,
+  #tabbar.pressed,
+  #playPill.pressed,
+  #cluster.pressed {
+    transform: none !important;
+  }
+
+  .glass.touch-glow::after {
+    display: none;
   }
 }
 

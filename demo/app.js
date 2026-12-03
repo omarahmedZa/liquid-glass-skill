@@ -338,12 +338,14 @@ function parseColor(value) {
 }
 
 function parseTint(element) {
-  const raw = getComputedStyle(element).getPropertyValue("--tone-tint").trim();
+  const style = getComputedStyle(element);
+  const raw = style.getPropertyValue("--tone-tint").trim();
   const numbers = (raw.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
-  const alpha = parseFloat(getComputedStyle(element).getPropertyValue("--tone-tint-a")) || 0.3;
+  const baseAlpha = parseFloat(style.getPropertyValue("--tone-tint-a")) || 0.3;
+  const boost = parseFloat(style.getPropertyValue("--alpha-boost")) || 0;
   return {
     tint: numbers.length >= 3 ? numbers.slice(0, 3) : [16, 19, 28],
-    alpha,
+    alpha: clamp(baseAlpha + boost, 0, 1),
   };
 }
 
@@ -386,11 +388,38 @@ function isLargeText(element) {
 }
 
 function contrastReport() {
+  const chromeVisible = !state.sheetOpen;
   const targets = [
-    { label: "Toolbar title", element: $(".toolbar-title"), background: () => glassBackground(toolbar) },
-    { label: "Save button", element: $(".save-btn"), background: () => [255, 107, 74] },
-    { label: "Tab label", element: $('.tab[aria-selected="true"] span'), background: () => glassBackground(tabbar) },
-    { label: "Player title", element: $(".play-title"), background: () => glassBackground(playPill) },
+    {
+      label: "Toolbar title",
+      element: $(".toolbar-title"),
+      background: () => glassBackground(toolbar),
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Save button",
+      element: $(".save-btn"),
+      background: () => [255, 107, 74],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Tab label",
+      element: $('.tab[aria-selected="true"] span'),
+      background: () => glassBackground(tabbar),
+      visible: () => chromeVisible && !state.tabCompact,
+    },
+    {
+      label: "Mini player title",
+      element: $(".mini-copy span"),
+      background: () => glassBackground(tabbar),
+      visible: () => chromeVisible && state.tabCompact,
+    },
+    {
+      label: "Player title",
+      element: $(".play-title"),
+      background: () => glassBackground(playPill),
+      visible: () => chromeVisible && !state.tabCompact,
+    },
     {
       label: "Sheet title",
       element: $("#sheetTitle"),
@@ -409,8 +438,18 @@ function contrastReport() {
       background: () => glassBackground(menu),
       visible: () => state.menuOpen,
     },
-    { label: "Hero title", element: $("#hero h1"), background: () => [8, 11, 18] },
-    { label: "Moment title", element: $(".moment-copy h3"), background: () => [11, 15, 24] },
+    {
+      label: "Hero title",
+      element: $("#hero h1"),
+      background: () => [8, 11, 18],
+      visible: () => chromeVisible,
+    },
+    {
+      label: "Moment title",
+      element: $(".moment-copy h3"),
+      background: () => [11, 15, 24],
+      visible: () => chromeVisible,
+    },
   ];
 
   return targets
