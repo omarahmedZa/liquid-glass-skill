@@ -71,6 +71,7 @@ references/
   implementation-web.md        CSS fallback, SVG lens, performance, media queries
   implementation-apple.md      SwiftUI API map, snippets, and version notes
   implementation-android.md    Compose constraints, tiers, tokens, and accessibility
+  android/LiquidGlass.kt       Reference Compose shader implementation (not compiled here)
   audit-checklist.md           The seven-criteria review and WCAG 2.2 AA checks
   sources.md                   Annotated evidence and links
 demo/                          Static browser lab and reference implementation

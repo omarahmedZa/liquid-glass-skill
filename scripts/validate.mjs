@@ -20,6 +20,7 @@ const REQUIRED_FILES = [
   "references/implementation-web.md",
   "references/implementation-apple.md",
   "references/implementation-android.md",
+  "references/android/LiquidGlass.kt",
   "references/audit-checklist.md",
   "references/sources.md",
   "demo/index.html",

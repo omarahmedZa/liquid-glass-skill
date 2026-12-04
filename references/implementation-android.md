@@ -2,6 +2,8 @@
 
 **Reference guidance; not compiled in this repo; verify against the current SDK.** Android does not have a system Liquid Glass material. This file is the translation layer, not a claim that Compose can reproduce Apple's renderer.
 
+The companion reference implementation is [android/LiquidGlass.kt](android/LiquidGlass.kt): a bar-sized `GraphicsLayer` capture, `RenderEffect` blur, and API 33+ AGSL lens with a Tier A fallback. It is an adapted production pattern, not a compiled sample and not Apple parity.
+
 ## The platform constraint
 
 Compose's `Modifier.blur()` blurs the composable's **own content**, not the backdrop. There is no `backdrop-filter` equivalent in the platform UI toolkit. That means a literal port of the web recipe is impossible without a backdrop-sampling library or a platform capture path.
