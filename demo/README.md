@@ -42,6 +42,18 @@ The panel is deliberately **not glass**. It sits outside the fake app so the lab
 - **Fallback.** Turn the refraction lens off. The interface remains legible with blur, tint, rim, and shadow.
 - **Accessibility.** Turn on Reduce transparency, Increase contrast, and Reduce motion. The material becomes frostier/opaque, the border strengthens, and the motion settles.
 
+## Screenshots
+
+| Default | Compact + inline player |
+| --- | --- |
+| ![Default](../docs/research/screenshots/desktop-final.jpeg) | ![Compact](../docs/research/screenshots/desktop-compact.jpeg) |
+
+| Half sheet | Mobile controls |
+| --- | --- |
+| ![Half sheet](../docs/research/screenshots/desktop-sheet.jpeg) | ![Mobile controls](../docs/research/screenshots/mobile-panel.jpeg) |
+
+[Full gallery with captions](../docs/research/screenshots/README.md).
+
 ## Browser support
 
 - **Chromium:** Tier 1 CSS glass plus the Tier 2 SVG displacement lens.

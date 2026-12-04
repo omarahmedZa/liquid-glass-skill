@@ -102,7 +102,21 @@ What to try:
 7. Toggle **Reduce transparency**, **Increase contrast**, and **Reduce motion**. The interface remains coherent.
 8. Switch the backdrop between Mixed, Light, and Dark. The small elements flip tone; the sheet stays stable and raises its tint instead.
 
-Screenshots are in [`docs/research/screenshots/`](docs/research/screenshots/).
+## Demo screenshots
+
+| Default | Light backdrop |
+| --- | --- |
+| ![Default mixed backdrop](docs/research/screenshots/desktop-final.jpeg) | ![Light backdrop](docs/research/screenshots/desktop-light.jpeg) |
+
+| Compact tab bar + inline player | Pop-from-source menu |
+| --- | --- |
+| ![Compact tab bar](docs/research/screenshots/desktop-compact.jpeg) | ![Menu](docs/research/screenshots/desktop-menu.jpeg) |
+
+| Half sheet | Mobile |
+| --- | --- |
+| ![Half sheet](docs/research/screenshots/desktop-sheet.jpeg) | ![Mobile](docs/research/screenshots/mobile-final.jpeg) |
+
+[See the full gallery with captions](docs/research/screenshots/README.md), including the full sheet, action cluster, and mobile controls drawer.
 
 ## Browser support
 

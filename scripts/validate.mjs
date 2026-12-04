@@ -31,6 +31,7 @@ const REQUIRED_FILES = [
   "docs/research/accessibility-report.md",
   "docs/research/skill-usability-test.md",
   "docs/research/lighthouse.json",
+  "docs/research/screenshots/README.md",
 ];
 
 function check(name, fn) {
@@ -101,6 +102,7 @@ check("relative Markdown links resolve", () => {
     "docs/research/liquid-glass-analysis.md",
     "docs/research/accessibility-report.md",
     "docs/research/skill-usability-test.md",
+    "docs/research/screenshots/README.md",
   ].filter((file) => existsSync(resolve(root, file)));
 
   const broken = [];
