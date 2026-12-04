@@ -67,6 +67,7 @@ The target project had a documented decision against full Liquid Glass. The skil
   - Transient-menu overlap: use a solid/elevated menu or dim the nav; do not stack glass.
   - Ambient motion: freeze by default or gate it; contrast must remain stationary.
   - The high-alpha threshold: above roughly 0.70 alpha, call it a standard surface, not glass.
+- **Added a reference implementation** at `references/android/LiquidGlass.kt`: a generalized `GraphicsLayer` capture + `RenderEffect` blur + API 33+ AGSL lens with a Tier A fallback. It is not compiled here; the production app's closely related implementation was exercised on the emulator. The alpha-unpremultiply bug in the draft was fixed.
 - **Added Android quick rules to `SKILL.md`** and linked the new reference.
 - **Added glass-budget rule 9:** count the largest blur surface and visible layers, not just viewport area.
 - **Added thickness guidance** to `design-language.md`: scale shadow/lens modestly, keep the rim thin, do not fake refraction.
@@ -92,7 +93,7 @@ This is the test that corrected the reference's “Android has no lens” claim.
 
 ## Remaining gaps
 
-- The Android reference is prose and token tables, not a compiled Compose sample. The SwiftUI appendix has the same limitation.
+- The Android reference now includes a Kotlin reference implementation (`references/android/LiquidGlass.kt`), but it is not compiled in this repo. It was adapted from a tested app pattern; treat it as a reference, not a buildable sample. The SwiftUI appendix has the same limitation.
 - No real Android device, TalkBack session, or font-scale pass was run in this environment.
 - The Android contrast values are starting points; they must be measured over the actual content, not assumed.
 - The skill can now stop when a product decision rejects the material, but it cannot resolve that decision for the team.

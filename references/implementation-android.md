@@ -8,7 +8,7 @@ The companion reference implementation is [android/LiquidGlass.kt](android/Liqui
 
 Compose's `Modifier.blur()` blurs the composable's **own content**, not the backdrop. There is no `backdrop-filter` equivalent in the platform UI toolkit. That means a literal port of the web recipe is impossible without a backdrop-sampling library or a platform capture path.
 
-There are three honest tiers:
+There are four honest tiers:
 
 **Tier A — scrim + tint + rim (all API levels).**
 A translucent fill, a scroll-edge scrim, a specular rim, a hairline border, and a shadow. No blur. Call it **frosted chrome**, not full Liquid Glass. Keep content from scrolling directly under the bar, or raise the scrim until it is legible. This is the minimum shippable tier.
@@ -78,7 +78,7 @@ Starting values, to be tuned against the busiest content and measured. All numbe
 | Hairline border | 1dp white 0.30 | 1dp white 0.16 |
 | Outer shadow | `0 12 32` black 0.16, rising to 0.24 over content | black 0.42 → 0.52 |
 | Selected pill | `primary` @ 0.16, 1dp white 0.20 inner rim | `primary` @ 0.24, 1dp white 0.14 |
-| Blur (Tier B only) | 20dp, fixed | 20dp, fixed |
+| Blur (Tier B/B+) | 20dp, fixed | 20dp, fixed |
 | Vibrancy overlay | `primary` @ 0.04–0.06 | `primary` @ 0.06–0.08 |
 
 Android has no system backdrop material or one-line saturation boost equivalent to the web `saturate()` filter. A `ColorMatrix` saturation pass is possible, but it is not the same backdrop pipeline. The low-alpha primary overlay is a substitute, not the same optics. Say that in the design doc.
