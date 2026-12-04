@@ -172,7 +172,7 @@ Motion must be interruptible, brief, and optional. Reduced motion removes elasti
 - The guarantee that glass can sample another glass surface; on the web, flatten instead.
 - Native performance characteristics; a web lens is heavier than the system material.
 
-**Android/Compose is its own translation.** Compose has no system Liquid Glass and `Modifier.blur` does not blur the backdrop. The honest path is a scrim + tint + rim fallback, or a backdrop-sampling library/API 31+ capture for real blur. There is no lens. See [implementation-android.md](../../references/implementation-android.md).
+**Android/Compose is its own translation.** Compose has no system Liquid Glass and `Modifier.blur` does not blur the backdrop. The honest path is a scrim + tint + rim fallback, a backdrop-sampling library/API 31+ capture for real blur, or an API 33+ `GraphicsLayer` + `RuntimeShader` custom lens approximation. That last path is real custom refraction, but it is not Apple's renderer or parity. See [implementation-android.md](../../references/implementation-android.md).
 
 ## Limits and critiques
 

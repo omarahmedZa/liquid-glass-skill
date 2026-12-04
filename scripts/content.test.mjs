@@ -236,6 +236,11 @@ test("Android implementation reference closes the platform gap", () => {
     "reduce effects",
     "tier a",
     "tier b",
+    "tier b+",
+    "runtimeshader",
+    "graphicslayer",
+    "approximation",
+    "parity",
     "working heuristic",
     "no direct",
   ]) {

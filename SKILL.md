@@ -150,12 +150,13 @@ Full map: [implementation-apple.md](references/implementation-apple.md).
 
 ## Android quick rules
 
-- **No system material.** Android/Compose has no Liquid Glass; `Modifier.blur` blurs the element's own content, not the backdrop. Do not fake a lens gradient.
+- **No system material.** Android/Compose has no framework-provided Liquid Glass; `Modifier.blur` blurs the element's own content, not the backdrop. Do not fake a lens gradient.
 - **Tier A first.** Scrim + tint + rim + border + shadow on all API levels. Call it frosted chrome, not full Liquid Glass.
-- **Tier B only with a backdrop path.** Haze-style sampling or an API 31+ `RenderEffect` capture; one blurred surface maximum.
+- **Tier B with a backdrop path.** Haze-style sampling or an API 31+ `RenderEffect` capture; one blurred surface maximum.
+- **Tier B+ is a custom AGSL lens (API 33+).** Capture the bar-sized strip into a `GraphicsLayer`, blur it with `RenderEffect`, then bend it with a `RuntimeShader`. This is real custom refraction, but still an approximation, not Apple parity. Fall back to Tier B/A below API 33 or when effects are reduced.
 - **One functional layer.** The app-shell nav bar is the usual candidate. Content cards, forms, and fields stay solid or near-solid.
 - **Accessibility is in-app.** There is no direct `prefers-reduced-transparency` / `prefers-contrast` equivalent; ship Reduce effects and High contrast toggles. Use `selectable(role = Role.Tab)`, 48dp targets, 12sp labels, and TalkBack labels.
-- **No direct parity.** Android can honestly claim a coherent functional layer and measured contrast; it cannot claim Apple's real-time lensing or device-motion highlights.
+- **No parity.** Android can honestly claim a coherent functional layer, a custom lens approximation, and measured contrast; it cannot claim Apple's exact renderer, framework-level adaptation, or device-motion highlights. A "Clear" theme is not Apple's Clear unless the three media/dimming/bold-content conditions are met.
 
 Full map: [implementation-android.md](references/implementation-android.md).
 

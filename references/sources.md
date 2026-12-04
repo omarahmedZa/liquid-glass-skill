@@ -41,7 +41,10 @@ All links accessed **2026-12-03**. Apple's documentation is the authority for Ap
 ## Android / Compose references
 
 - [Android Developers — `Modifier`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier) — see `blur`; it blurs the element, not the backdrop.
-- [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect) — API 31+ capture/effect path.
+- [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect) — API 31+ blur/effect path.
+- [Android Developers — `RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader) — API 33+ AGSL shader path for a custom lens approximation.
+- [Android Developers — `GraphicsLayer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer) — Compose layer capture.
+- [Android Developers — Graphics layers in Compose](https://developer.android.com/develop/ui/compose/graphics/graphics-layer) — capture/record guidance.
 - [Android Developers — Accessibility](https://developer.android.com/guide/topics/ui/accessibility) — semantics, TalkBack, touch targets.
 - [Android Developers — Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3) — the standard component layer.
 - [Haze — backdrop blur for Compose](https://github.com/chrisbanes/haze) — a backdrop-sampling library for Tier B.

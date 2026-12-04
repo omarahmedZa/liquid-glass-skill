@@ -21,7 +21,7 @@ The point of the test was not whether the agent could produce attractive prose. 
 
 ### 1. No Android/Compose guidance
 
-The skill was web + SwiftUI. Android has no system Liquid Glass, and Compose's `Modifier.blur()` blurs the element, not the backdrop. The agent had to invent the entire two-tier strategy: scrim + tint + rim on all APIs, optional blur on API 31+ or via a library, no lens.
+The skill was web + SwiftUI. Android has no framework-provided Liquid Glass, and Compose's `Modifier.blur()` blurs the element, not the backdrop. The agent had to invent the entire strategy: scrim + tint + rim on all APIs, optional blur on API 31+ or via a library, and an optional custom AGSL lens on API 33+. The first version of the reference wrongly said “no lens”; the app test proved a custom `GraphicsLayer` + `RenderEffect` + `RuntimeShader` path is possible. The reference now distinguishes that approximation from Apple parity.
 
 **Why it matters:** the skill claims to be universal. An Android agent should not have to reverse-engineer the platform's limits from web CSS advice.
 
@@ -60,7 +60,7 @@ The target project had a documented decision against full Liquid Glass. The skil
 ## Fixes made
 
 - **Added [`implementation-android.md`](../../references/implementation-android.md).** It covers:
-  - Tier A (scrim + tint + rim, all APIs), Tier B (Haze or API 31+ `RenderEffect` capture), and the honest limits.
+  - Tier A (scrim + tint + rim, all APIs), Tier B (Haze or API 31+ `RenderEffect` capture), and Tier B+ (API 33+ `GraphicsLayer` capture + `RuntimeShader` lens approximation), plus the honest limits.
   - Bar tokens, geometry, motion, 48dp targets, TalkBack semantics, font scale, reduced-effects/high-contrast toggles, and performance.
   - Palette validation and the "remove content glass first" migration.
   - Settings-form guidance: the form is content; use the nav layer only; do not invent dashboard surfaces.
@@ -76,6 +76,19 @@ The target project had a documented decision against full Liquid Glass. The skil
 - **Added the ambient-motion anti-pattern** to `motion.md`.
 - **Added Workflow Step 0:** if an existing spec, brand system, or prior decision rejects Liquid Glass, stop and confirm; the skill is not permission to reverse a product decision.
 - **Added Android sources** to `sources.md` and the README map.
+
+## Android validation after the fix
+
+The companion Compose app was built and exercised on an API 35 emulator:
+
+- The existing bar uses a `GraphicsLayer` capture, `RenderEffect` blur, and an AGSL `RuntimeShader` lens. It rendered correctly; no `LiquidGlass` shader warning appeared in logcat.
+- Regular/Clear, Reduce effects, and High contrast all changed the surface without crashing.
+- `./gradlew testDebugUnitTest` passed.
+- The app's full-page translucent panel and translucent cards are a **theme surface**, not additional functional glass layers. That distinction is now explicit in the Android reference.
+- Its "Clear" option is a thin theme variant, not Apple's Clear; it was available on a text-heavy settings screen. The reference now explains the naming and the three Clear conditions.
+- Emulator frame stats were poor for both the custom shader and the Tier A fallback: about 91% janky frames and a 50th percentile of 77–85 ms. That is an emulator limitation, not a product verdict. No performance claim is made from it; profile on a real device.
+
+This is the test that corrected the reference's “Android has no lens” claim. Android frameworks still provide no Liquid Glass material or Apple parity; a custom shader can approximate the optics.
 
 ## Remaining gaps
 

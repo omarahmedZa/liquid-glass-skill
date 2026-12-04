@@ -12,10 +12,56 @@ There are three honest tiers:
 A translucent fill, a scroll-edge scrim, a specular rim, a hairline border, and a shadow. No blur. Call it **frosted chrome**, not full Liquid Glass. Keep content from scrolling directly under the bar, or raise the scrim until it is legible. This is the minimum shippable tier.
 
 **Tier B — real backdrop blur (API 31+ or a library).**
-Use a backdrop-sampling library such as Haze, or an API 31+ `RenderEffect` capture, so the bar samples the content behind it. Add the Tier A rim, border, shadow, and tint. This is the closest honest approximation. It still has no lensing/refraction; do not pretend it does. *(Working heuristic)*
+Use a backdrop-sampling library such as Haze, or an API 31+ `RenderEffect` capture, so the bar samples the content behind it. Add the Tier A rim, border, shadow, and tint. This is the closest honest approximation without writing a shader. *(Working heuristic)*
+
+**Tier B+ — custom AGSL lens (API 33+).**
+On top of Tier B, capture the **bar-sized** backdrop into a `GraphicsLayer`, blur it with `RenderEffect.createBlurEffect`, then run an AGSL `RuntimeShader` that samples the captured strip and bends it near the rim. This is real custom refraction, not a static gradient. It is still an approximation of Apple's renderer, not parity.
+
+A production Compose app can implement this shape:
+
+```kotlin
+// Content side: record only the strip behind the bar.
+Modifier
+    .onGloballyPositioned { state.sourceBounds = it.boundsInRoot() }
+    .drawWithContent {
+        state.layer.record(IntSize(bar.width, bar.height)) {
+            translate(source.left - bar.left, source.top - bar.top) {
+                this@drawWithContent.drawContent()
+            }
+        }
+        drawContent()
+    }
+
+// Bar side: frost the captured strip, then bend it with AGSL.
+glassLayer.renderEffect = RenderEffect
+    .createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP)
+    .asComposeRenderEffect()
+
+val shader = RuntimeShader(AGSL_SOURCE)
+shader.setFloatUniform("size", width, height)
+shader.setFloatUniform("radius", radiusPx)
+shader.setFloatUniform("refraction", radiusPx * 0.16f)
+// ... tint, fill, saturation, rim uniforms ...
+composedLayer.renderEffect = RenderEffect
+    .createRuntimeShaderEffect(shader, "content")
+    .asComposeRenderEffect()
+drawLayer(composedLayer)
+```
+
+Requirements and limits:
+
+- `RenderEffect` blur is API 31+; `RuntimeShader` is API 33+. Below API 33, ship Tier B or Tier A.
+- Capture only the bar-sized strip. A full-screen capture is a performance trap.
+- The shader must have a content shader input (`RuntimeShader` with a `content` uniform) so it samples the captured backdrop. A shader that only paints a lens-shaped gradient is Tier C.
+- Keep a Tier A fallback for shader compilation failure, reduced effects, high contrast, and unsupported devices.
+- Handle premultiplied alpha in the shader; dividing by alpha avoids a gray cast on translucent panels.
+- Profile on a device. Emulator frame stats are not a performance benchmark.
+- One lensed bar is the budget. Do not add the shader to cards, lists, or full-page content.
+
+*(Working heuristic: the technique is real, but the exact optics and performance are app-specific.)*
 
 **Tier C — fake lens gradients.**
-A painted "refraction" gradient on the bar. Do not. It is static, wrong under motion, and reads as a sticker. If you cannot blur or lens, ship Tier A and say so.
+A painted "refraction" gradient on the bar. Do not. It is static, wrong under motion, and reads as a sticker. If you cannot blur or lens, ship Tier A/B and say so.
 
 ## Tokens
 
@@ -80,7 +126,7 @@ Rules:
 - Do not blur a scrolling form or a list. Blur the fixed bar only; the content behind it can scroll, but the blur region is fixed.
 - Tier B capture/sampling has a cost; profile on a low-end device, not the emulator.
 - Pause sampling when the screen is not visible or the bar is not moving.
-- The web "4 lenses" cap does not transfer. Android has no lens; one blur is already a substantial cost.
+- The web "4 lenses" cap does not transfer. Android can have **one** custom shader lens surface at most; one blur plus one AGSL pass is already a substantial cost.
 
 ## Palette and theme
 
@@ -88,6 +134,29 @@ Rules:
 - With multiple palettes (or Material You), validate each palette's contrast; a color that passes in one theme can fail in another.
 - Keep the bar's tone stable across light/dark if it is a large element. Small controls may flip; a full-width bar should not flicker between tones while scrolling.
 - If the app already has a "glass" theme, remove glass from content surfaces first. Content cards, fields, and status messages become solid or near-solid. Then add one functional glass bar.
+
+## "Clear" is not a generic theme variant
+
+Apple's Clear is a specific Liquid Glass variant: highly translucent, only over media-rich content, with a dimming layer, and bold/bright content above it. It is **not** a synonym for "lower fill alpha."
+
+If an app exposes a user preference called "Clear":
+
+- Treat it as a **thin glass** appearance variant, not Apple's Clear.
+- Validate contrast on every screen, including text-heavy settings and forms.
+- Do not offer it as a generic theme on content-heavy screens without additional dimming and a warning.
+- Keep the description honest: "thin and highly transparent; best over photos, charts, or colourful content" is fine. "Apple Clear" is not.
+
+A production app can let people choose a thin style; that is a product choice. It should not be described as Apple's Clear variant unless all three Clear conditions are actually met.
+
+## Existing whole-app glass themes
+
+Some apps apply translucency to a full-page panel and to content cards. That is a **theme surface**, not the functional glass layer:
+
+- The one true functional layer is still the floating navigation/control surface.
+- A full-page panel and translucent cards do not count as additional "glass layers" in the budget, but they do carry legibility and performance cost. Keep them near-opaque (roughly ≥ 0.90 for dense text) or make them solid.
+- Do not add the backdrop-capture shader to cards or lists. Capture and shader cost belongs to the fixed bar only.
+- If the product deliberately wants a whole-app glass theme, say so. It is a stylistic theme, not Apple's layer model and not parity.
+- The migration path is still: remove glass from content first, then add one functional glass surface.
 
 ## Migration sequence
 
@@ -113,18 +182,40 @@ The skill's dashboard example names a filter bar and a command palette. A settin
 
 ## What Android cannot honestly claim
 
-- Apple's real-time lensing/refraction.
-- Specular highlights that respond to device motion.
-- The system's per-layer adaptive material.
-- A "Liquid Glass" material without a backdrop-sampling path.
-- Pixel parity with iOS.
+- Apple's exact renderer, material parameters, or pixel parity.
+- The system's per-layer adaptive material and framework-level behavior.
+- Specular highlights that respond to device motion and ambient light.
+- A framework-provided "Liquid Glass" material.
+- That a custom shader is the same material rather than an approximation.
 
-It can claim a coherent functional layer, one accent, a legible bar, a specular rim, a scroll edge, a 48dp target, a reduced-effects path, and a measured contrast report. That is the honest ceiling.
+What Android **can** claim with a custom path:
+
+- A coherent functional layer, one accent, a legible bar.
+- A real backdrop blur on API 31+.
+- An API 33+ AGSL lens approximation of edge refraction.
+- A specular rim, a scroll edge, 48dp targets, reduced-effects/high-contrast toggles, and a measured contrast report.
+
+That is the honest ceiling. Do not market the custom shader as Apple parity.
+
+## Validation note
+
+This reference was exercised against a production Compose app on an API 35 emulator:
+
+- A `GraphicsLayer` captured the bar-sized strip; `RenderEffect` blurred it; an AGSL `RuntimeShader` bent it near the rim. The bar rendered with the custom lens.
+- Regular/Clear styles, Reduce effects, and High contrast toggles changed the surface without crashing; the app's unit tests passed.
+- The app's full-page translucent panel and translucent cards were treated as a theme surface, not as additional functional glass layers.
+- Emulator frame stats were poor for both the shader path and the Tier A fallback (about 91% janky, 50th percentile ~77–85 ms). That is an emulator limitation, not a performance verdict. Do not use emulator frame stats for sign-off; profile on a real device.
+- The app's Clear style was available on a text-heavy settings screen. It is a thin theme variant, not Apple's Clear; the naming caveat above applies.
+
+The app is a test bed, not a claim of Apple parity.
 
 ## Sources
 
 - [Android Developers — `Modifier`](https://developer.android.com/reference/kotlin/androidx/compose/ui/Modifier) (see `blur`)
 - [Android Developers — `RenderEffect`](https://developer.android.com/reference/android/graphics/RenderEffect)
+- [Android Developers — `RuntimeShader`](https://developer.android.com/reference/android/graphics/RuntimeShader)
+- [Android Developers — `GraphicsLayer`](https://developer.android.com/reference/kotlin/androidx/compose/ui/graphics/layer/GraphicsLayer)
+- [Android Developers — Graphics layers in Compose](https://developer.android.com/develop/ui/compose/graphics/graphics-layer)
 - [Android Developers — Accessibility](https://developer.android.com/guide/topics/ui/accessibility)
 - [Android Developers — Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3)
 - [Haze — backdrop blur for Compose](https://github.com/chrisbanes/haze)
